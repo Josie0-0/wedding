@@ -768,7 +768,14 @@ async function flush(){
 /* ===== Live sync with Firebase =====
    Paste your Firebase web config below (Firebase console → Project settings → Your apps → Config).
    Leave it as null to keep everything in this browser only. */
-const FIREBASE_CONFIG = null;
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyByLeE7sjnwrFvOBRBb6aYVZOqzaeZqMqI",
+  authDomain: "wedding-afc7d.firebaseapp.com",
+  projectId: "wedding-afc7d",
+  storageBucket: "wedding-afc7d.firebasestorage.app",
+  messagingSenderId: "380606917657",
+  appId: "1:380606917657:web:10a2b77aafcb4789c5ce88"
+};
 const FB_V = "10.12.2", FB_DOC = ["planners", "main"];
 let fb = null, fbUser = null, fbUnsub = null, sync = {mode: FIREBASE_CONFIG ? "loading" : "off", msg: ""};
 function setSync(mode, msg){ sync = {mode, msg: msg||""}; const b = document.getElementById("syncbar"); if (b) b.outerHTML = syncBarHTML(); }
