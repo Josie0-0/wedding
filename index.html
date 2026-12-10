@@ -1,0 +1,1680 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>我們的婚禮規劃 囍</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FBF6F6; --surface:#FFFFFF; --ink:#2B1A1E; --muted:#7A6266; --line:#EAD9DB;
+  --red:#A3162E; --red-deep:#7E0F22; --gold:#E7C576; --gold-ink:#9A7426; --blush:#F6E3E5; --ok:#3F7A5A;
+  --side:#9E1730; --side-ink:#F6E7C1; --side-muted:#E2B9A0;
+  color-scheme: light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#1C1214; --surface:#26191C; --ink:#F3E6E7; --muted:#B79EA2; --line:#3D2A2E;
+    --red:#E0566B; --red-deep:#F07C8E; --gold:#E7C576; --gold-ink:#E7C576; --blush:#3A2227; --ok:#7CC39B;
+    --side:#5E0D1C; --side-ink:#F6E7C1; --side-muted:#D3A48D;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#1C1214; --surface:#26191C; --ink:#F3E6E7; --muted:#B79EA2; --line:#3D2A2E;
+  --red:#E0566B; --red-deep:#F07C8E; --gold:#E7C576; --gold-ink:#E7C576; --blush:#3A2227; --ok:#7CC39B;
+  --side:#5E0D1C; --side-ink:#F6E7C1; --side-muted:#D3A48D;
+  color-scheme: dark;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100%;background:var(--paper);color:var(--ink);
+  font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;font-size:15px;line-height:1.55}
+h1,h2,h3,.serif{font-family:"Noto Serif TC","Songti TC","PMingLiU",Georgia,serif}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold-ink);outline-offset:2px}
+
+.app{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
+/* Sidebar: a red envelope */
+.side{background:var(--side);color:var(--side-ink);position:sticky;top:0;height:100vh;overflow-y:auto;
+  padding:28px 0 20px;display:flex;flex-direction:column;
+  background-image:radial-gradient(circle at 50% 0, rgba(231,197,118,.18), transparent 60%)}
+.seal{font-family:"Noto Serif TC",serif;font-weight:900;font-size:64px;line-height:1;color:var(--gold);
+  text-align:center;margin:0 auto 6px;width:96px;height:96px;display:grid;place-items:center;
+  border:2px solid rgba(231,197,118,.55);border-radius:50%}
+.couple{text-align:center;font-family:"Noto Serif TC",serif;font-size:17px;padding:0 16px;margin-bottom:4px}
+.when{text-align:center;color:var(--side-muted);font-size:13px;margin-bottom:22px}
+.tabs{display:flex;flex-direction:column;gap:2px;padding:0 12px}
+.tab{display:flex;align-items:baseline;gap:10px;padding:9px 12px;border-radius:8px;text-decoration:none;color:var(--side-ink);
+  border:0;background:none;text-align:left;cursor:pointer}
+.tab .zh{font-family:"Noto Serif TC",serif;font-weight:700;font-size:16px;min-width:4.5em}
+.tab .en{font-size:12.5px;color:var(--side-muted)}
+.tab:hover{background:rgba(255,255,255,.08)}
+.tab[aria-current="page"]{background:var(--gold);color:#5A0A18}
+.tab[aria-current="page"] .en{color:#7A3A2A}
+.status{margin-top:auto;padding:18px 24px 0;font-size:12px;color:var(--side-muted)}
+
+main{padding:40px clamp(18px,4vw,56px) 80px;max-width:1280px;width:100%;min-width:0}
+.head h1{font-size:34px;margin:0 0 2px;font-weight:900;letter-spacing:.02em}
+.head .sub{color:var(--muted);margin:0 0 6px;font-size:15px}
+.intro{color:var(--muted);max-width:68ch;margin:6px 0 28px}
+
+/* Checklist */
+.group{margin:0 0 30px}
+.group h2{font-size:19px;margin:0 0 4px;display:flex;align-items:baseline;gap:10px}
+.group h2 .count{font-family:"Noto Sans TC",sans-serif;font-size:12.5px;color:var(--muted);font-weight:500}
+.items{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.item{display:grid;grid-template-columns:28px 1fr auto;gap:4px 8px;padding:9px 0;border-bottom:1px solid var(--line);align-items:start}
+.item input[type=checkbox]{appearance:none;width:20px;height:20px;border:1.5px solid var(--muted);border-radius:50%;margin:3px 0 0;cursor:pointer;display:grid;place-items:center;background:var(--surface)}
+.item input[type=checkbox]:checked{background:var(--red);border-color:var(--red)}
+.item input[type=checkbox]:checked::after{content:"囍";color:#fff;font-size:11px;font-family:"Noto Serif TC",serif;font-weight:900;line-height:1}
+.txt,.note{width:100%;border:0;background:transparent;padding:2px 4px;border-radius:4px}
+.txt{font-weight:500}
+.note{font-size:13px;color:var(--muted)}
+.txt:hover,.note:hover{background:var(--blush)}
+.txt:focus,.note:focus{background:var(--surface);outline:1px solid var(--line)}
+.item.done .txt{text-decoration:line-through;text-decoration-color:var(--red);color:var(--muted)}
+.del{border:0;background:none;color:var(--muted);cursor:pointer;font-size:18px;line-height:1;padding:2px 6px;border-radius:4px;opacity:.45}
+.item:hover .del,.del:focus-visible,tr:hover .del{opacity:1}
+.del:hover{color:var(--red);background:var(--blush)}
+.add{border:1px dashed var(--line);background:none;color:var(--red);padding:6px 12px;border-radius:8px;cursor:pointer;margin-top:10px;font-weight:500}
+.add:hover{border-color:var(--red);background:var(--blush)}
+
+/* Tables */
+.wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:640px}
+th{text-align:left;font-size:12.5px;font-weight:700;color:var(--muted);padding:9px 8px;border-bottom:1px solid var(--line);white-space:nowrap;background:var(--blush)}
+td{padding:3px 4px;border-bottom:1px solid var(--line);vertical-align:middle}
+td input,td select{width:100%;border:0;background:transparent;padding:7px 6px;border-radius:4px;min-width:60px}
+td input:focus,td select:focus{background:var(--paper)}
+td input[type=number]{text-align:right}
+td input[type=checkbox]{width:18px;height:18px;min-width:0;padding:0;accent-color:var(--red);display:block;margin:0 auto;cursor:pointer}
+tfoot td{font-weight:700;padding:10px;border-bottom:0}
+tfoot td.num{text-align:right}
+
+/* Overview */
+.hero{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;margin:8px 0 36px;padding:26px;border-radius:14px;
+  background:var(--surface);border:1px solid var(--line)}
+.days{font-family:"Noto Serif TC",serif;font-weight:900;font-size:76px;line-height:.9;color:var(--red)}
+.days small{display:block;font-size:14px;font-family:"Noto Sans TC",sans-serif;font-weight:500;color:var(--muted);margin-top:8px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}
+.fields label{font-size:12.5px;color:var(--muted);display:flex;flex-direction:column;gap:3px}
+.fields input{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--paper)}
+.fields .full{grid-column:1/-1}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:36px}
+.stat{padding:16px 18px;border-left:3px solid var(--gold);background:var(--surface);border-radius:0 10px 10px 0}
+.stat b{display:block;font-size:24px;font-family:"Noto Serif TC",serif}
+.stat span{font-size:13px;color:var(--muted)}
+.prog{display:grid;gap:12px;margin-bottom:36px}
+.prog a{display:grid;grid-template-columns:170px 1fr 60px;gap:14px;align-items:center;text-decoration:none;color:inherit}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--red);border-radius:4px}
+.prog .pct{text-align:right;font-size:13px;color:var(--muted)}
+.tips{padding:20px 22px;border-radius:12px;background:var(--blush)}
+.tips h2{margin:0 0 8px;font-size:18px}
+.tips ul{margin:0;padding-left:20px}
+.tips li{margin:5px 0}
+h2.section{font-size:21px;margin:0 0 12px}
+
+/* Seating */
+.seat-controls{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin-bottom:22px}
+.seat-controls label{display:flex;gap:8px;align-items:center;font-size:14px}
+.seat-controls input{width:70px;border:1px solid var(--line);border-radius:8px;padding:6px 8px;background:var(--surface)}
+.btn{border:0;background:var(--red);color:#fff;padding:8px 14px;border-radius:8px;cursor:pointer;font-weight:500}
+.btn:hover{background:var(--red-deep)}
+.btn.ghost{background:none;color:var(--red);border:1px solid var(--red)}
+.unassigned{padding:16px 18px;border:1px dashed var(--red);border-radius:12px;margin-bottom:26px}
+.unassigned h3{margin:0 0 8px;font-size:16px}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.tcard{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px}
+.tcard.over{border-color:var(--red);box-shadow:0 0 0 1px var(--red) inset}
+.round{width:64px;height:64px;border-radius:50%;border:2px solid var(--gold);display:grid;place-items:center;margin:0 auto 8px;
+  font-family:"Noto Serif TC",serif;font-weight:900;font-size:22px;color:var(--red);position:relative}
+.tcard .tname{text-align:center;border:0;background:transparent;width:100%;font-weight:700;padding:4px;border-radius:4px}
+.tcard .tname:hover{background:var(--blush)}
+.cap{text-align:center;font-size:12.5px;color:var(--muted);margin-bottom:8px}
+.tcard.over .cap{color:var(--red);font-weight:700}
+.gl{list-style:none;margin:0;padding:0}
+.gl li{display:flex;align-items:center;gap:6px;padding:4px 0;border-top:1px solid var(--line);font-size:13.5px}
+.gl li span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gl li em{font-style:normal;font-size:12px;color:var(--muted)}
+.gl select{border:1px solid var(--line);border-radius:6px;background:var(--paper);font-size:12px;padding:2px 4px;max-width:92px}
+.empty{color:var(--muted);font-size:14px}
+.split{display:grid;gap:34px}
+.sides{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:28px}
+.sidebox{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--red);border-radius:12px;padding:14px 16px}
+.sidebox.groom{border-top-color:var(--gold-ink)}
+.sidebox.both{grid-column:1/-1;border-top-color:var(--muted)}
+.sidebox h3{margin:0 0 8px;font-size:18px;display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 10px}
+.sidebox h3 span{font-family:"Noto Sans TC",sans-serif;font-size:12.5px;font-weight:500;color:var(--muted)}
+.gl li.un span{color:var(--red);font-weight:500}
+.gl .del{opacity:.6;padding:0 4px;font-size:17px;flex:none}
+.qadd{display:flex;gap:6px;margin-top:10px}
+.qadd input{border:1px solid var(--line);border-radius:8px;padding:6px 8px;background:var(--paper);color:var(--ink);min-width:0}
+.qadd input[data-qa=name]{flex:1}
+.qadd input[data-qa=n]{width:58px}
+.sb{font-style:normal;font-size:10.5px;font-weight:700;border-radius:4px;padding:0 4px;color:#fff;background:var(--red);flex:none}
+.sb.g{background:var(--gold-ink)}
+.sb.b2{background:var(--muted)}
+@media (max-width:820px){.sides{grid-template-columns:1fr}}
+.sb{background:#A3162E}
+.sb.g{background:#2F62B0}
+.sidebox.groom{border-top-color:#2F62B0}
+/* Round tables with seats */
+.seatwrap{display:grid;grid-template-columns:300px minmax(0,1fr);gap:24px;align-items:start}
+.seatwrap > *{min-width:0}
+.seatwrap .sides{grid-template-columns:minmax(0,1fr);position:sticky;top:calc(12px + env(safe-area-inset-top,0px));max-height:calc(100vh - 24px);overflow-x:hidden;overflow-y:auto;margin-bottom:0;padding-right:2px}
+.sidebox{min-width:0}
+.qadd input[data-qa=name]{flex:1 1 0;width:0}
+.qadd .btn{flex:none;padding:6px 12px}
+.gl li{min-width:0}
+.seatwrap .sidebox.both{grid-column:auto}
+.seatwrap .tgrid{grid-template-columns:repeat(auto-fill,minmax(205px,1fr))}
+@media (max-width:1100px){.seatwrap{grid-template-columns:1fr}.seatwrap .sides{position:static;max-height:none;grid-template-columns:1fr 1fr;margin-bottom:8px}.seatwrap .sidebox.both{grid-column:1/-1}}
+@media (max-width:820px){.seatwrap .sides{grid-template-columns:1fr}}
+.rt{position:relative;width:100%;max-width:230px;aspect-ratio:1/1;margin:0 auto 4px}
+.rt-table{position:absolute;left:50%;top:50%;width:52%;height:52%;transform:translate(-50%,-50%);border-radius:50%;border:2px solid var(--gold);background:var(--blush);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15}
+.rt-table b{font-family:"Noto Serif TC","Songti TC",serif;font-size:24px;color:var(--red);font-weight:900}
+.rt-table small{font-size:11.5px;color:var(--muted)}
+.tcard.over .rt-table small{color:var(--red);font-weight:700}
+.rt.hover .rt-table{border-color:var(--red);box-shadow:0 0 0 4px var(--blush)}
+.seat{position:absolute;width:var(--s);height:var(--s);border-radius:50%;transform:translate(-50%,-50%);border:1.5px dashed var(--muted);background:var(--surface);display:grid;place-items:center;font-size:calc(var(--s) * .34);font-weight:700;line-height:1;overflow:hidden;white-space:nowrap;color:#fff;user-select:none;-webkit-user-select:none}
+.seat.on{border:0;cursor:grab;background:#A3162E;touch-action:none}
+.seat.on.g{background:#2F62B0}
+.seat.on.b2{background:#7A6266}
+.seat.comp{opacity:.62}
+.seat.hover{outline:3px solid var(--red);outline-offset:2px;border-style:solid}
+.tlist{font-size:12.5px;color:var(--muted);text-align:center;margin-top:4px;line-height:1.5}
+.tover{font-size:12.5px;color:var(--red);text-align:center;margin-top:4px;font-weight:700}
+.drag{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.drag::before{content:"⠿";color:var(--muted);margin-right:5px;font-weight:400}
+.sidebox.hover{box-shadow:0 0 0 2px var(--red) inset}
+/* Floor plan */
+.floorbar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-bottom:8px}
+.fzctl{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--muted)}
+.fzb{width:32px;height:32px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;cursor:pointer;font-size:16px;line-height:1}
+.fzb:hover{border-color:var(--red);color:var(--red)}
+#fzv{min-width:3.2em;text-align:center}
+.floorwrap{overflow:auto;height:clamp(460px, calc(100vh - 150px), 1100px);border-radius:14px;border:1px solid var(--line);background:var(--surface);overscroll-behavior:contain}
+.floorsizer{position:relative}
+.floor{position:absolute;left:0;top:0;transform-origin:0 0;background-image:radial-gradient(var(--line) 1.2px,transparent 1.4px);background-size:26px 26px}
+.ft{position:absolute;transform:translate(-50%,-50%)}
+.ft.moving{z-index:5}
+.ft .rt{position:absolute;inset:0;width:auto;max-width:none;aspect-ratio:auto;margin:0}
+.ft .rt-table{width:96px;height:96px;cursor:move;touch-action:none;user-select:none;-webkit-user-select:none}
+.ft.moving .rt-table{box-shadow:0 8px 24px rgba(0,0,0,.25);border-color:var(--red)}
+.ft.over .rt-table{border-color:var(--red)}
+.ft.over .rt-table small{color:var(--red);font-weight:700}
+.ftname{position:absolute;top:calc(100% - 4px);left:50%;transform:translateX(-50%);width:150px;font-size:15px;font-weight:700;text-align:center;border:0;background:transparent;color:var(--ink);padding:3px 4px;border-radius:6px}
+.ftname::placeholder{color:var(--muted);font-weight:500}
+.ftname:hover{background:var(--blush)}
+.ftname:focus{background:var(--surface);outline:1px solid var(--line)}
+.fmark{position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;border-radius:10px;font-family:"Noto Serif TC","Songti TC",serif;font-weight:700;color:var(--muted);cursor:move;touch-action:none;user-select:none;-webkit-user-select:none;border:2px dashed var(--muted);background:var(--blush)}
+.fmark.stage{width:340px;height:56px;font-size:20px;letter-spacing:.3em}
+.fmark.entry{width:140px;height:40px;font-size:15px;letter-spacing:.2em}
+.fmark.moving{border-color:var(--red);color:var(--red)}
+.dghost{position:fixed;z-index:100;pointer-events:none;padding:5px 12px;border-radius:999px;background:#A3162E;color:#fff;font-weight:700;font-size:14px;transform:translate(-50%,-140%);box-shadow:0 6px 18px rgba(0,0,0,.28);white-space:nowrap}
+body.dragging,body.dragging *{cursor:grabbing !important;user-select:none !important;-webkit-user-select:none !important}
+.syncbar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;padding:10px 14px;margin:-14px 0 22px;border-radius:10px;background:var(--blush);font-size:14px}
+.syncbar.in{background:transparent;border:1px solid var(--line);color:var(--muted);padding:6px 12px}
+.syncbar.err{background:var(--warn-bg,#F7DFBC);color:var(--warn-ink,#7A4A0E)}
+.modal-bg{position:fixed;inset:0;z-index:200;background:rgba(20,8,12,.45);display:grid;place-items:center;padding:20px}
+.modal{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:20px 22px;max-width:380px;width:100%;box-shadow:0 18px 50px rgba(0,0,0,.3)}
+.modal p{margin:0 0 16px;font-size:15px}
+.modal-act{display:flex;justify-content:flex-end;gap:10px}
+
+/* Snack cart comparison */
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 20px;font-size:13.5px;color:var(--muted)}
+.chip{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:5px 12px;cursor:pointer}
+.chip:hover{border-color:var(--red);color:var(--red)}
+.ccard{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--line);border-radius:12px;padding:14px 16px 16px;margin-bottom:18px}
+.ccard.decided{border-left-color:var(--red)}
+.ccard .wrap{border-radius:8px}
+.chead{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-bottom:10px}
+.ctype{flex:1 1 200px;font-family:"Noto Serif TC","Songti TC",serif;font-size:19px;font-weight:700;border:0;background:transparent;padding:4px 6px;border-radius:4px}
+.ctype:hover{background:var(--blush)}
+.ctag{font-size:13px;color:var(--muted)}
+.ccard.decided .ctag{color:var(--red);font-weight:700}
+.linkbtn{border:0;background:none;color:var(--muted);text-decoration:underline;cursor:pointer;font-size:13px;padding:2px}
+.chead .del{opacity:.7}
+.ctable input[type=radio]{accent-color:var(--red);width:18px;height:18px;min-width:0;cursor:pointer}
+tr.picked td{background:var(--blush)}
+.ctotal{margin:14px 0 0;font-weight:700}
+
+/* Date picker */
+:root{--good-bg:#CFEBD7;--good-ink:#1C5B33;--warn-bg:#F7DFBC;--warn-ink:#7A4A0E}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--good-bg:#1E4A2D;--good-ink:#BDE8C9;--warn-bg:#5A4020;--warn-ink:#F3D3A2}}
+:root[data-theme="dark"]{--good-bg:#1E4A2D;--good-ink:#BDE8C9;--warn-bg:#5A4020;--warn-ink:#F3D3A2}
+.cal-tools{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin-bottom:14px;font-size:14px}
+.cal-tools select{border:1px solid var(--line);border-radius:8px;padding:6px 8px;background:var(--surface)}
+.cal-tools input[type=checkbox]{accent-color:var(--red);width:16px;height:16px;vertical-align:-3px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;color:var(--muted);margin-bottom:18px}
+.legend i{display:inline-block;width:16px;height:16px;border-radius:4px;vertical-align:-3px;margin-right:6px;border:1px solid var(--line)}
+.months{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:26px 22px;align-items:start}
+.month h3{margin:0 0 8px;font-size:18px;display:flex;justify-content:space-between;align-items:baseline}
+.month h3 span{font-family:"Noto Sans TC",sans-serif;font-size:12.5px;font-weight:500;color:var(--muted)}
+.mgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.wd{font-size:11.5px;color:var(--muted);text-align:center;padding:2px 0}
+.day{border:0;border-radius:6px;padding:5px 0 4px;background:var(--surface);cursor:pointer;display:flex;flex-direction:column;align-items:center;line-height:1.15;min-height:44px;position:relative;color:var(--ink)}
+.day b{font-size:14px;font-weight:600}
+.day small{font-size:10px;color:var(--muted);white-space:nowrap}
+.day:hover{outline:1px solid var(--muted)}
+.day.good{background:var(--good-bg);color:var(--good-ink)}
+.day.good small{color:var(--good-ink)}
+.day.clash{background:var(--warn-bg);color:var(--warn-ink)}
+.day.clash small{color:var(--warn-ink)}
+.day.ghost{opacity:.4}
+.day.dim{opacity:.4}
+.day.wed{box-shadow:inset 0 0 0 2px var(--red)}
+.day.sel{outline:2px solid var(--red);outline-offset:1px}
+.day .star{position:absolute;top:1px;right:3px;font-size:9px;color:var(--red)}
+.dpanel{margin-top:12px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.dpanel h3{margin:0 0 2px;font-size:19px;display:block}
+.dpanel p{margin:6px 0;font-size:14px}
+.dmeta{color:var(--muted)}
+.dstatus{font-weight:700}
+.dstatus.ok{color:var(--good-ink)}
+.dstatus.warn{color:var(--warn-ink)}
+.dstatus.no{color:var(--muted)}
+.dpanel b.k{display:inline-block;width:1.6em;color:var(--red)}
+.dact{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+
+/* Venue */
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px 14px;margin:6px 0 12px}
+.vgrid label,.vwide label{display:flex;flex-direction:column;gap:3px;font-size:12.5px;color:var(--muted)}
+.vgrid input,.vgrid select,.vwide input{border:1px solid var(--line);border-radius:8px;padding:7px 9px;background:var(--paper);color:var(--ink);font-size:14px;width:100%}
+.vwide{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;margin-bottom:12px}
+.vfeat{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13.5px;margin-bottom:12px}
+.vfeat input{accent-color:var(--red);width:16px;height:16px;vertical-align:-3px;margin-right:4px}
+.vfoot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:12px}
+.vest{font-weight:700}
+.vstars{white-space:nowrap}
+.vstars button{border:0;background:none;cursor:pointer;font-size:19px;color:var(--line);padding:0 1px;line-height:1}
+.vstars button.on{color:var(--gold-ink)}
+.chead select{border:1px solid var(--line);border-radius:8px;padding:5px 8px;background:var(--paper);font-size:13px}
+.vcard.out{opacity:.55}
+.vlink{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:flex-end;margin-bottom:12px}
+.vlink label{flex:1 1 260px;display:flex;flex-direction:column;gap:3px;font-size:12.5px;color:var(--muted)}
+.vlink input{border:1px solid var(--line);border-radius:8px;padding:7px 9px;background:var(--paper);color:var(--ink);font-size:14px;width:100%}
+.vopen{white-space:nowrap;color:var(--red);font-weight:500;padding:8px 4px;text-decoration:underline}
+.vopen[hidden]{display:none}
+.vsum a{color:inherit;text-decoration-color:var(--red)}
+
+/* Flowers */
+.flabel{font-size:12.5px;color:var(--muted);margin:4px 0 8px}
+.irow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+.irow input{flex:1 1 200px;border:1px solid var(--line);border-radius:8px;padding:7px 9px;background:var(--paper);color:var(--ink);font-size:14px}
+.flcell{display:flex;align-items:center;gap:2px}
+.flcell .vopen{padding:4px}
+.fltotal{margin:12px 0 0;font-weight:700;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline}
+.vsum td{padding:9px 10px}
+.vsum td.r,.vsum th.r{text-align:right}
+.vtools input{width:80px;border:1px solid var(--line);border-radius:8px;padding:6px 8px;background:var(--surface)}
+@media (max-width:820px){.vwide{grid-template-columns:1fr}}
+
+@media (max-width:820px){
+  .app{grid-template-columns:1fr}
+  .side{position:sticky;top:env(safe-area-inset-top,0px);height:auto;z-index:5;padding:10px 0 8px;flex-direction:row;align-items:center;overflow-x:auto;overflow-y:hidden}
+  body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--side)}
+  .seal{width:40px;height:40px;font-size:26px;margin:0 6px 0 12px;flex:none;border-width:1.5px}
+  .couple,.when,.status{display:none}
+  .tabs{flex-direction:row;padding:0 8px;gap:4px}
+  .tab{flex-direction:column;gap:0;padding:6px 10px;white-space:nowrap;align-items:center}
+  .tab .zh{min-width:0;font-size:15px}
+  .tab .en{font-size:11px}
+  main{padding-top:24px}
+  .hero{grid-template-columns:1fr}
+  .fields{grid-template-columns:1fr}
+  .prog a{grid-template-columns:120px 1fr 48px}
+}
+@media (prefers-reduced-motion: no-preference){
+  .bar i{transition:width .4s ease}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <nav class="side" aria-label="規劃項目">
+    <div class="seal" aria-hidden="true">囍</div>
+    <div class="couple" id="sideCouple">我們的婚禮</div>
+    <div class="when" id="sideWhen">請在總覽設定婚期</div>
+    <div class="tabs" id="tabs"></div>
+    <div class="status" id="status" role="status">載入中…</div>
+  </nav>
+  <main id="main"></main>
+</div>
+
+<script>
+(function(){
+"use strict";
+const LS = "tw-wedding-planner-zh-v1";
+const uid = () => Math.random().toString(36).slice(2, 10);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+/* In-page confirmation (browser pop-ups are blocked inside the artifact viewer) */
+function ask(msg, onYes, yesLabel){
+  const bg = document.createElement("div");
+  bg.className = "modal-bg";
+  bg.innerHTML = `<div class="modal" role="alertdialog" aria-modal="true" aria-label="確認"><p>${esc(msg)}</p><div class="modal-act"><button class="btn ghost" data-m="no">取消</button><button class="btn" data-m="yes">${esc(yesLabel||"刪除")}</button></div></div>`;
+  const close = yes => { document.removeEventListener("keydown", onKey); bg.remove(); if (yes) onYes(); };
+  const onKey = e => { if (e.key==="Escape") close(false); };
+  bg.addEventListener("click", e => { const b = e.target.closest("[data-m]"); if (b) close(b.dataset.m==="yes"); else if (e.target===bg) close(false); });
+  document.addEventListener("keydown", onKey);
+  document.body.appendChild(bg);
+  bg.querySelector('[data-m="yes"]').focus();
+}
+
+function list(def){ const out=[]; for (const g in def) for (const [t,n] of def[g]) out.push({id:uid(), g, t, n:n||"", d:false}); return out; }
+function rows(keys, data){ return data.map(r => { const o={id:uid()}; keys.forEach((k,i)=>o[k]=r[i] ?? ""); return o; }); }
+
+const DEF_LISTS = {
+  timeline: list({
+    "婚前 12–9 個月": [
+      ["決定婚期、看日子", "可請長輩或命理師擇日；文定與迎娶可能需要不同日子"],
+      ["設定總預算，並討論費用分攤", "傳統上男方負擔喜宴，現在多由兩家或新人自行商量"],
+      ["向雙方家庭概估賓客人數", "父母通常有自己的名單，越早問越好"],
+      ["預訂宴客場地", "熱門的好日子可能一年前就訂滿"],
+      ["決定文定與迎娶是否同一天", ""],
+      ["預約婚攝、婚錄", ""],
+      ["預約婚紗攝影", "方案常包含禮服、造型與相本"]
+    ],
+    "婚前 8–6 個月": [
+      ["預約新娘秘書並試妝", ""],
+      ["預約婚禮主持人", ""],
+      ["挑選婚戒與金飾", ""],
+      ["試吃並訂購喜餅", "計算雙方家庭所需盒數，確認製作時間"],
+      ["決定是否請婚禮顧問", ""],
+      ["規劃並預訂蜜月", ""]
+    ],
+    "婚前 5–3 個月": [
+      ["拍攝婚紗照", ""],
+      ["挑選當天禮服", "通常一套白紗加一至兩套晚禮服"],
+      ["設計並印製喜帖", ""],
+      ["確定賓客名單", ""],
+      ["預訂小餐車", "詳見「小餐車」分頁"],
+      ["挑選婚禮小物與喜糖", ""],
+      ["預訂禮車", "通常為雙數，例如六台"],
+      ["預約樂團或音樂", ""],
+      ["製作成長影片、愛情故事影片", ""]
+    ],
+    "婚前 2–1 個月": [
+      ["寄送喜帖", "約婚前 6–8 週；長輩通常親自送達"],
+      ["分送喜餅給親友", ""],
+      ["收集回覆，確認桌數", ""],
+      ["喜宴試菜", "記得詢問素食桌"],
+      ["安排座位表", "詳見「座位安排」分頁"],
+      ["邀請伴娘、伴郎", ""],
+      ["準備給工作人員與幫忙親友的紅包", "主持人、新秘、司機、媒人、堵門幫手等"]
+    ],
+    "最後兩週": [
+      ["與所有廠商確認時間、地點、聯絡人與尾款", ""],
+      ["到銀行換新鈔", "包紅包用"],
+      ["打包當日備品箱", "詳見「婚禮物品」分頁"],
+      ["與主持人確認流程", ""],
+      ["安排可信任的收禮金人員", "通常雙方家庭各派一人"],
+      ["安排長輩與外地親友的交通", ""]
+    ],
+    "婚後": [
+      ["辦理結婚登記（若尚未辦理）", "詳見「結婚登記」分頁"],
+      ["歸還租借的禮服與西裝", ""],
+      ["清點並記錄禮金", ""],
+      ["傳送感謝訊息", ""],
+      ["付清所有尾款", ""],
+      ["歸寧（若非婚禮當天）", ""]
+    ]
+  }),
+  items: list({
+    "服裝與配件": [
+      ["白紗", ""],
+      ["晚禮服（第二次進場／敬酒／送客）", ""],
+      ["新郎西裝與皮鞋", ""],
+      ["新娘婚鞋、頭紗、髮飾", ""],
+      ["婚戒", "指定專人當天保管"],
+      ["新娘捧花", ""],
+      ["胸花（新郎、雙方父母、伴郎伴娘）", ""]
+    ],
+    "文具與佈置": [
+      ["喜帖與信封", ""],
+      ["迎賓海報、婚紗照展示", ""],
+      ["簽名簿或簽名板", ""],
+      ["桌號牌與座位表看板", ""],
+      ["禮金簿與筆", ""],
+      ["收禮台佈置", ""],
+      ["謝卡", ""]
+    ],
+    "喜餅、喜糖與禮物": [
+      ["喜餅與提袋", ""],
+      ["送客喜糖", ""],
+      ["婚禮小物", ""],
+      ["伴娘、伴郎禮物", ""],
+      ["給父母與長輩的禮物", ""]
+    ],
+    "迎娶傳統用品": [
+      ["米篩或黑傘", ""],
+      ["扇子（丟扇用）", ""],
+      ["帶葉甘蔗與豬肉（綁禮車）", ""],
+      ["洗臉水與毛巾", "另備紅包給端水的小朋友"],
+      ["堵門紅包", ""],
+      ["闖關遊戲道具", ""],
+      ["禮車彩帶與車花", ""],
+      ["嫁妝（例如子孫桶）", "依家庭習俗而定"]
+    ],
+    "當日備品箱": [
+      ["急救包：別針、針線、雙面膠、OK 繃、止痛藥、吸油面紙", ""],
+      ["備用紅包與新鈔", ""],
+      ["給新娘的點心、水和吸管", "新娘常常忙到忘記吃東西"],
+      ["手機充電器、行動電源", ""],
+      ["紙本流程表與廠商電話清單", ""]
+    ]
+  }),
+  cart: list({
+    "決定方向": [
+      ["預算與份數", "一般可抓賓客人數 × 1–1.5 份"],
+      ["供應時段：迎賓、宴席中或送客", ""],
+      ["種類：爆米花、冰淇淋、咖啡、雞蛋糕等", "可在上方表格比較"]
+    ],
+    "與場地確認": [
+      ["場地是否允許外部餐車進場", ""],
+      ["外部廠商進場費或清潔費", ""],
+      ["電力：電壓、安培數、附近插座", "棉花糖機與咖啡機耗電量較大"],
+      ["擺放位置與餐車尺寸", "避開收禮台，以免排隊人潮擋住"],
+      ["進場布置與撤場時間", ""],
+      ["室內或戶外？下雨備案", ""]
+    ],
+    "預訂廠商": [
+      ["比價並試吃", ""],
+      ["合約：份數、時數、人力、訂金、取消規定", ""],
+      ["客製新人名牌、杯套或貼紙", ""],
+      ["過敏原與素食標示", ""]
+    ],
+    "婚禮當天": [
+      ["廠商聯絡人與抵達時間", ""],
+      ["指定一位親友負責接應", ""]
+    ]
+  }),
+  ceremony: list({
+    "先與雙方家庭討論": [
+      ["詢問雙方家庭想保留哪些習俗", "閩南、客家、外省家庭的習俗差異很大"],
+      ["討論聘金（大聘／小聘）", "常見做法是大聘退回、小聘收下；也有許多新人省略"],
+      ["選定媒人", "通常是德高望重、婚姻美滿的夫婦"],
+      ["擇日安床", "由好命人安床，通常在婚前幾天"]
+    ],
+    "文定（訂婚）": [
+      ["準備六禮或十二禮", "內容依家庭而異"],
+      ["奉甜茶", "男方親友喝完後壓茶甌（放紅包回禮）"],
+      ["交換戒指、戴金飾", ""],
+      ["在女方家祭祖", ""],
+      ["訂婚宴", ""]
+    ],
+    "迎娶習俗": [
+      ["吉時出發", ""],
+      ["女方家堵門闖關", ""],
+      ["新娘拜別父母", ""],
+      ["以米篩或黑傘遮新娘", ""],
+      ["禮車出發後丟扇", ""],
+      ["潑水", ""],
+      ["過火爐、踩瓦片", "部分家庭才有"],
+      ["拜男方祖先", ""],
+      ["歸寧", "傳統上婚後數日，現在多於當天進行"]
+    ]
+  }),
+  venue: list({
+    "價格與合約": [
+      ["每桌價格是否含服務費", "大多另加一成服務費"],
+      ["最低桌數與保證桌數", ""],
+      ["可以加減桌數的期限", ""],
+      ["備桌（多準備的桌數）怎麼計費", "沒用到是否可不收費"],
+      ["訂金、付款時程與取消／改期規定", ""],
+      ["酒水政策：可否自帶、開瓶費", ""],
+      ["是否附贈優惠（喜帖、佈置、新娘房、婚車等）", ""]
+    ],
+    "場地與設備": [
+      ["可容納桌數，柱子會不會擋住視線", ""],
+      ["新娘休息室（換裝用）", ""],
+      ["投影、音響、麥克風、燈光", "播放成長影片需要"],
+      ["舞台與進場走道長度", ""],
+      ["是否允許外部佈置與小餐車", "確認電力與進場費"],
+      ["收禮台與迎賓區的空間", ""],
+      ["同時段是否還有其他婚宴", "關係到動線、停車與電梯擁擠"]
+    ],
+    "交通與賓客": [
+      ["停車位數量，是否免費或可折抵", ""],
+      ["離捷運或公車站多遠", ""],
+      ["長輩的無障礙動線與電梯", ""],
+      ["素食、兒童餐與特殊飲食", ""]
+    ],
+    "參觀時記得看": [
+      ["試菜時間與費用", ""],
+      ["洗手間的數量與整潔", ""],
+      ["拍照背景與自然光", ""],
+      ["午宴或晚宴可用的時間長度", ""]
+    ]
+  }),
+  flowers: list({
+    "與廠商確認": [
+      ["報價是否含進場佈置與撤場", "有些廠商另收人力費或運費"],
+      ["請廠商提供提案圖或過去作品", ""],
+      ["花材的季節性與替代花材", "當季花材通常較便宜，婚期確定後再問一次"],
+      ["訂金、尾款與取消規定", ""],
+      ["備品與維修：花控、花器是否需歸還", ""]
+    ],
+    "與場地確認": [
+      ["場地是否限制外部佈置廠商或收進場費", ""],
+      ["可以進場佈置的時間", "早上另有婚宴的話時間會很趕"],
+      ["是否限制吊掛、明火蠐燭或乾冰", ""],
+      ["場地本身附贈的佈置有哪些", "避免重複花錢"]
+    ],
+    "小技巧": [
+      ["證婚台或迎賓區的花，婚宴中移到收禮台或拍照區再利用", ""],
+      ["安排婚宴後的花材處理（送給親友帶回家）", ""],
+      ["戶外佈置要有雨天與烈日備案", ""],
+      ["捧花與胸花當天由誰收件、分發", ""]
+    ]
+  }),
+  legal: list({
+    "結婚登記": [
+      ["預約戶政事務所登記日期", "在台灣須完成結婚登記才算合法婚姻，只辦喜宴不算"],
+      ["結婚書約：雙方及兩位證人簽名", "各戶政事務所皆可索取書約"],
+      ["身分證、戶口名簿、印章", ""],
+      ["兩吋照片（換發身分證用）", "身分證配偶欄會更新，須換發"],
+      ["若一方非本國籍：單身證明（經驗證）及中文譯本", "規定依國籍不同，請先致電戶政事務所詢問"]
+    ],
+    "工作與財務": [
+      ["向公司申請婚假", "依勞工請假規則，婚假八日、工資照給；請向人資確認請假期間"],
+      ["詢問公司是否有結婚補助", ""],
+      ["討論禮金如何分配", "有些家庭各自收取自己賓客的禮金"],
+      ["更新保險受益人與緊急聯絡人", ""],
+      ["決定是否遷戶籍", ""]
+    ]
+  })
+};
+
+const SIDE = ["男方","女方","共同"], RSVP = ["未回覆","會出席","不出席"], DIET = ["葷食","素食"];
+const COLS = {
+  cartOptions: [
+    {k:"type",l:"種類"},{k:"vendor",l:"廠商"},{k:"quote",l:"報價 NT$",t:"money",sum:1},
+    {k:"serv",l:"份數",t:"num"},{k:"note",l:"備註",w:1}
+  ],
+  guests: [
+    {k:"name",l:"姓名",w:1},{k:"side",l:"男方／女方",t:"sel",o:SIDE},
+    {k:"group",l:"關係／群組"},{k:"n",l:"人數",t:"num",sum:1,def:1},
+    {k:"rsvp",l:"出席",t:"sel",o:RSVP},
+    {k:"diet",l:"餐點",t:"sel",o:DIET},
+    {k:"gift",l:"禮金 NT$",t:"money",sum:1},{k:"note",l:"備註"}
+  ],
+  budget: [
+    {k:"item",l:"項目",w:1},{k:"est",l:"預估 NT$",t:"money",sum:1},{k:"act",l:"實際 NT$",t:"money",sum:1},
+    {k:"paid",l:"已付 NT$",t:"money",sum:1},{k:"note",l:"備註"}
+  ],
+  vendors: [
+    {k:"cat",l:"類別"},{k:"name",l:"廠商"},{k:"contact",l:"聯絡人／電話"},
+    {k:"quote",l:"報價 NT$",t:"money",sum:1},{k:"dep",l:"訂金 NT$",t:"money",sum:1},
+    {k:"status",l:"狀態",t:"sel",o:["洽詢中","已預訂","已付清"]},{k:"note",l:"備註"}
+  ],
+  flowers: [
+    {k:"item",l:"項目",w:1},{k:"where",l:"位置／用途"},{k:"qty",l:"數量",t:"num"},
+    {k:"budget",l:"預算 NT$",t:"money",sum:1},
+    {k:"who",l:"負責",t:"sel",o:["花藝師","場地附贈","自己準備","親友幫忙"]},
+    {k:"status",l:"狀態",t:"sel",o:["待決定","已確認","不需要"]},{k:"note",l:"備註"}
+  ],
+  invites: [
+    {k:"name",l:"姓名／家庭",w:1},{k:"side",l:"男方／女方",t:"sel",o:SIDE},{k:"rel",l:"關係"},
+    {k:"inv",l:"喜帖方式",t:"sel",o:["親送","郵寄","電子喜帖","不送"]},
+    {k:"invDone",l:"喜帖已送",t:"chk",sum:1},
+    {k:"cake",l:"喜餅盒數",t:"num",sum:1,def:"1"},
+    {k:"cakeDone",l:"喜餅已送",t:"chk",sum:1},
+    {k:"addr",l:"地址／電話",w:1},{k:"note",l:"備註"}
+  ],
+  dayof: [
+    {k:"time",l:"時間"},{k:"what",l:"流程",w:1},{k:"who",l:"負責人／地點"},{k:"note",l:"備註"}
+  ]
+};
+
+const DEF_ROWS = {
+  cartOptions: rows(["type"], [["爆米花"],["棉花糖"],["雞蛋糕"],["冰淇淋／霜淇淋"],["咖啡或茶飲"],["豆花／粉圓"]]),
+  guests: [],
+  budget: rows(["item"], [
+    ["喜宴（桌數 × 每桌價格）"],["場地佈置與花藝"],["婚紗攝影"],["婚攝、婚錄"],["新娘秘書"],["禮服與西裝"],
+    ["婚戒與金飾"],["喜餅"],["喜帖"],["婚禮小物與喜糖"],["小餐車"],["主持人與音樂"],["禮車"],["聘金與禮俗"],["工作人員紅包"],["蜜月"]
+  ]),
+  vendors: rows(["cat"], [
+    ["宴客場地"],["婚紗攝影"],["婚攝"],["婚錄"],["新娘秘書"],["主持人"],["喜餅"],["喜帖"],["小餐車"],["禮車"],["花藝佈置"],["樂團／DJ"]
+  ]),
+  flowers: rows(["item","where","qty","budget","who","status"], [
+    ["新娘捧花","新娘","1","","花藝師","待決定"],
+    ["拋捧花用花束","婚宴中","1","","花藝師","待決定"],
+    ["胸花","新郎、雙方父母、伴郎","","","花藝師","待決定"],
+    ["手腕花","伴娘","","","花藝師","待決定"],
+    ["迎賓區花藝","入口","","","花藝師","待決定"],
+    ["迎賓海報花飾","入口","","","花藝師","待決定"],
+    ["收禮台花藝","收禮台","","","花藝師","待決定"],
+    ["主桌桌花","主桌","1","","花藝師","待決定"],
+    ["賓客桌花","每桌","","","花藝師","待決定"],
+    ["舞台背板","舞台","1","","花藝師","待決定"],
+    ["進場花拱門","入場口","1","","花藝師","待決定"],
+    ["走道花柱","紅毯兩側","","","花藝師","待決定"],
+    ["拍照背景牆","迎賓區","1","","花藝師","待決定"],
+    ["甜點桌／小餐車花飾","","","","花藝師","待決定"],
+    ["禮車車花","禮車","","","花藝師","待決定"],
+    ["新娘房佈置","新娘休息室","","","自己準備","待決定"]
+  ]),
+  invites: [],
+  dayof: rows(["time","what","who"], [
+    ["06:00","新秘到府，新娘化妝","女方家"],
+    ["08:00","男方祭祖，吉時出發迎娶","男方家"],
+    ["09:00","抵達女方家，堵門闖關","伴娘"],
+    ["09:40","新娘拜別父母、出門","米篩／黑傘、扇子"],
+    ["10:30","抵達男方家，拜祖先",""],
+    ["11:30","抵達宴客場地，迎賓拍照","收禮台就位"],
+    ["12:00","開席，第一次進場","主持人"],
+    ["12:40","新娘換裝","新秘"],
+    ["13:00","第二次進場，播放影片",""],
+    ["13:20","逐桌敬酒",""],
+    ["14:00","送客、發喜糖",""],
+    ["14:30","結帳、清點禮金","可信任的家人"]
+  ])
+};
+
+function defaults(){
+  return {
+    meta:{a:"",b:"",date:"",venue:""},
+    lists: JSON.parse(JSON.stringify(DEF_LISTS)),
+    rows: JSON.parse(JSON.stringify(DEF_ROWS)),
+    seating:{count:10,size:10,names:{"1":"主桌"},pos:{}},
+    carts:[],
+    dateShort:[],
+    venues:[],
+    venueChosen:null,
+    florists:[],
+    floristChosen:null,
+    fstyle:{colors:"",flowers:"",avoid:"",real:"鮮花"},
+    inspo:[]
+  };
+}
+function normalize(s){
+  const d = defaults();
+  if (!s || typeof s!=="object") return d;
+  s.meta = Object.assign(d.meta, s.meta||{});
+  s.lists = Object.assign(d.lists, s.lists||{});
+  s.rows = Object.assign(d.rows, s.rows||{});
+  s.seating = Object.assign(d.seating, s.seating||{});
+  if (!s.seating.names) s.seating.names = {};
+  if (!s.seating.pos || typeof s.seating.pos!=="object") s.seating.pos = {};
+  if (!Array.isArray(s.carts)){
+    s.carts = (s.rows.cartOptions||[]).filter(r=>r.vendor||r.quote||r.serv||r.note).map(r=>({
+      id:uid(), type:r.type||"", chosen:null,
+      opts:[{id:uid(), brand:r.vendor||"", quote:r.quote||"", serv:r.serv||"", contact:"", note:r.note||""}]
+    }));
+  }
+  if (!Array.isArray(s.dateShort)) s.dateShort = [];
+  if (!Array.isArray(s.venues)) s.venues = [];
+  if (s.venueChosen===undefined) s.venueChosen = null;
+  if (!Array.isArray(s.florists)) s.florists = [];
+  if (s.floristChosen===undefined) s.floristChosen = null;
+  s.fstyle = Object.assign({colors:"",flowers:"",avoid:"",real:"鮮花"}, s.fstyle||{});
+  if (!Array.isArray(s.inspo)) s.inspo = [];
+  return s;
+}
+
+const TABS = [
+  {id:"overview",zh:"總覽",en:"一目了然"},
+  {id:"date",zh:"擇日",en:"挑選婚期",sub:"2027 年宜嫁娶的好日子"},
+  {id:"venue",zh:"場地",en:"挑選場地",sub:"比較各家場地，選出最適合的一家"},
+  {id:"flowers",zh:"花藝佈置",en:"花材與佈置",sub:"風格、廠商與佈置項目"},
+  {id:"timeline",zh:"時程",en:"準備進度",list:"timeline",sub:"什麼時候該做什麼",
+    intro:"依月份排列的待辦清單。完成就打勾，項目可以改名，也可以在每個階段新增自己的項目。"},
+  {id:"items",zh:"婚禮物品",en:"採買清單",list:"items",sub:"需要購買、租借或準備的所有物品",
+    intro:"從禮服到米篩都在這裡。備註欄可以記錄誰負責購買、價格或存放位置。"},
+  {id:"cart",zh:"小餐車",en:"點心餐車",sub:"比較餐車並安排細節"},
+  {id:"seating",zh:"座位安排",en:"桌次規劃",sub:"把賓客分配到每一桌"},
+  {id:"guests",zh:"賓客禮金",en:"名單與紅包",table:"guests",sub:"賓客名單、出席回覆與禮金",
+    intro:"先在這裡輸入所有賓客，座位安排會使用這份名單。「人數」是該賓客需要的座位數。婚後可記錄禮金金額，方便答謝與日後回禮參考。"},
+  {id:"invites",zh:"喜餅喜帖",en:"發送名單",sub:"誰要送喜帖、誰要送喜餅"},
+  {id:"budget",zh:"預算",en:"花費控管",table:"budget",sub:"預估、實際花費與已付金額",
+    intro:"先填預估金額，預訂後再填實際花費。金額單位皆為新台幣。"},
+  {id:"vendors",zh:"廠商",en:"聯絡資料",table:"vendors",sub:"已預訂的廠商與待付款項",
+    intro:"把所有廠商的聯絡方式、報價與訂金集中管理，也方便印給當天的總招待。"},
+  {id:"ceremony",zh:"文定迎娶",en:"傳統習俗",list:"ceremony",sub:"文定與迎娶的傳統禮俗",
+    intro:"各家習俗差異很大。不打算進行的項目可以刪除，其餘請和雙方父母確認。"},
+  {id:"dayof",zh:"當日流程",en:"婚禮流程表",table:"dayof",sub:"婚禮當天的流程表",
+    intro:"這是上午迎娶、中午宴客的範例。請依你們的吉時調整，並分享給主持人、新秘與幫忙的親友。"},
+  {id:"legal",zh:"結婚登記",en:"行政事務",list:"legal",sub:"合法登記，以及工作與財務相關事項",
+    intro:"這些事情不屬於婚宴本身，所以特別容易忘記。"}
+];
+
+let state;
+try { state = normalize(JSON.parse(localStorage.getItem(LS))); } catch(e){ state = defaults(); }
+let ref = null, saving = false, again = false, timer = null;
+const written = new Set();
+const statusEl = document.getElementById("status");
+const setStatus = t => statusEl.textContent = t;
+
+function scheduleSave(){ setStatus("儲存中…"); clearTimeout(timer); timer = setTimeout(flush, 700); }
+async function flush(){
+  const j = JSON.stringify(state);
+  try { localStorage.setItem(LS, j); } catch(e){}
+  if (!ref){ setStatus("已儲存在此瀏覽器"); return; }
+  if (saving){ again = true; return; }
+  saving = true; written.add(j); if (written.size > 30) written.delete(written.values().next().value);
+  try { await ref.set({state:j, at:new Date().toISOString()}); setStatus("所有變更已儲存"); }
+  catch(e){ setStatus("僅儲存在此瀏覽器"); }
+  saving = false;
+  if (again){ again = false; flush(); }
+}
+
+/* ===== Live sync with Firebase =====
+   Paste your Firebase web config below (Firebase console → Project settings → Your apps → Config).
+   Leave it as null to keep everything in this browser only. */
+const FIREBASE_CONFIG = null;
+const FB_V = "10.12.2", FB_DOC = ["planners", "main"];
+let fb = null, fbUser = null, fbUnsub = null, sync = {mode: FIREBASE_CONFIG ? "loading" : "off", msg: ""};
+function setSync(mode, msg){ sync = {mode, msg: msg||""}; const b = document.getElementById("syncbar"); if (b) b.outerHTML = syncBarHTML(); }
+function syncBarHTML(){
+  if (sync.mode==="off") return `<div id="syncbar" hidden></div>`;
+  let inner;
+  if (sync.mode==="loading") inner = `<span>正在連線同步服務…</span>`;
+  else if (sync.mode==="out") inner = `<span>${sync.msg ? esc(sync.msg) : "登入後，你和另一半的修改會即時同步。"}</span><button class="btn" data-act="fbIn">用 Google 登入同步</button>`;
+  else if (sync.mode==="in") inner = `<span>已同步　${esc(fbUser && (fbUser.email||fbUser.displayName) || "")}</span><button class="linkbtn" data-act="fbOut">登出</button>`;
+  else inner = `<span>${esc(sync.msg||"無法連線同步服務，變更先保留在此瀏覽器")}</span>${fbUser?"":`<button class="btn ghost" data-act="fbIn">重試登入</button>`}`;
+  return `<div id="syncbar" class="syncbar ${sync.mode}">${inner}</div>`;
+}
+function stopSync(){ if (fbUnsub){ fbUnsub(); fbUnsub = null; } ref = null; }
+function startSync(){
+  const {doc, onSnapshot, setDoc} = fb.fs;
+  const d = doc(fb.db, ...FB_DOC);
+  ref = { set: v => setDoc(d, v) };
+  let first = true;
+  setStatus("同步中…");
+  fbUnsub = onSnapshot(d, {includeMetadataChanges: false}, snap => {
+    if (snap.metadata.hasPendingWrites) return;
+    if (!snap.exists()){ if (first){ first = false; flush(); } return; }
+    first = false;
+    const j = snap.data().state;
+    setSync("in");
+    if (typeof j!=="string" || written.has(j)){ setStatus("所有變更已同步"); return; }
+    written.add(j);
+    try { state = normalize(JSON.parse(j)); localStorage.setItem(LS, j); } catch(e){}
+    setStatus("所有變更已同步");
+    render();
+  }, err => {
+    stopSync();
+    if (err && err.code==="permission-denied"){
+      setSync("err", `這個 Google 帳號（${fbUser && fbUser.email || ""}）沒有權限，請換成你們設定好的帳號。`);
+      fb.auth.signOut(fb.authObj);
+    } else setSync("err");
+    setStatus("已儲存在此瀏覽器");
+  });
+}
+(async function connect(){
+  if (!FIREBASE_CONFIG){ setStatus("已儲存在此瀏覽器"); return; }
+  try {
+    const base = `https://www.gstatic.com/firebasejs/${FB_V}/`;
+    const [app, auth, fs] = await Promise.all([import(base+"firebase-app.js"), import(base+"firebase-auth.js"), import(base+"firebase-firestore.js")]);
+    const a = app.initializeApp(FIREBASE_CONFIG);
+    fb = {app, auth, fs, db: fs.getFirestore(a), authObj: auth.getAuth(a)};
+    auth.onAuthStateChanged(fb.authObj, u => {
+      fbUser = u; stopSync();
+      if (u){ setSync("loading"); startSync(); }
+      else { if (sync.mode!=="err") setSync("out"); setStatus("已儲存在此瀏覽器"); }
+    });
+  } catch(e){ setSync("err"); setStatus("已儲存在此瀏覽器"); }
+})();
+async function fbSignIn(){
+  if (!fb) return;
+  try { await fb.auth.signInWithPopup(fb.authObj, new fb.auth.GoogleAuthProvider()); }
+  catch(e){ if (e && e.code!=="auth/popup-closed-by-user" && e.code!=="auth/cancelled-popup-request") setSync("out", "登入沒有完成，請再試一次（如果瀏覽器擋了彈出視窗，請允許此網站的彈出視窗）。"); }
+}
+
+const money = n => "NT$ " + (Math.round(n)||0).toLocaleString("zh-TW");
+const num = v => { const n = parseFloat(String(v).replace(/,/g,"")); return isNaN(n) ? 0 : n; };
+const declined = x => x.rsvp===RSVP[2];
+function daysLeft(){
+  if (!state.meta.date) return null;
+  const d = new Date(state.meta.date + "T00:00:00"), t = new Date(); t.setHours(0,0,0,0);
+  return Math.round((d - t) / 86400000);
+}
+function groupsOf(arr){ const m = new Map(); arr.forEach(i => { if(!m.has(i.g)) m.set(i.g, []); m.get(i.g).push(i); }); return m; }
+function current(){ const h = location.hash.slice(1); return TABS.find(t=>t.id===h) ? h : "overview"; }
+function headHTML(t){ return `<header class="head"><h1>${t.zh}</h1><p class="sub">${esc(t.sub||"")}</p></header>`; }
+
+function renderList(key){
+  const g = groupsOf(state.lists[key]);
+  let h = "";
+  for (const [name, items] of g){
+    const done = items.filter(i=>i.d).length;
+    h += `<section class="group"><h2>${esc(name)} <span class="count">已完成 ${done}／${items.length}</span></h2><ul class="items">`;
+    for (const i of items){
+      h += `<li class="item${i.d?" done":""}" data-id="${i.id}">
+        <input type="checkbox" ${i.d?"checked":""} data-act="tick" aria-label="完成">
+        <div><input class="txt" value="${esc(i.t)}" data-act="text" aria-label="項目" placeholder="新項目">
+        <input class="note" value="${esc(i.n)}" data-act="note" aria-label="備註" placeholder="新增備註"></div>
+        <button class="del" data-act="del" aria-label="刪除項目" title="刪除">×</button></li>`;
+    }
+    h += `</ul><button class="add" data-act="addItem" data-g="${esc(name)}">＋ 新增項目</button></section>`;
+  }
+  return `<div data-list="${key}">${h}</div>`;
+}
+
+function renderTable(key, opt){
+  const side = opt && opt.side;
+  const cols = COLS[key], data = side ? state.rows[key].filter(r=>(r.side||SIDE[0])===side) : state.rows[key];
+  let h = `<div class="wrap"><table data-table="${key}"${side?` data-tside="${side}"`:""}><thead><tr>`;
+  cols.forEach(c => h += `<th${c.t==="money"||c.t==="num"?' style="text-align:right"':""}>${esc(c.l)}</th>`);
+  h += `<th aria-label="刪除"></th></tr></thead><tbody>`;
+  if (!data.length) h += `<tr><td colspan="${cols.length+1}" class="empty" style="padding:18px">目前還沒有資料，請在下方新增第一筆。</td></tr>`;
+  for (const r of data){
+    h += `<tr data-id="${r.id}">`;
+    for (const c of cols){
+      const v = r[c.k] ?? "";
+      if (c.t==="chk"){
+        h += `<td><input type="checkbox" data-f="${c.k}"${v?" checked":""} aria-label="${esc(c.l)}"></td>`;
+      } else if (c.t==="sel"){
+        h += `<td><select data-f="${c.k}" aria-label="${esc(c.l)}">${c.o.map(o=>`<option${o===v?" selected":""}>${esc(o)}</option>`).join("")}</select></td>`;
+      } else {
+        const type = (c.t==="money"||c.t==="num") ? `type="number" inputmode="numeric" min="0"` : `type="text"`;
+        h += `<td${c.w?' style="min-width:180px"':""}><input ${type} data-f="${c.k}" value="${esc(v)}" aria-label="${esc(c.l)}"></td>`;
+      }
+    }
+    h += `<td><button class="del" data-act="delRow" aria-label="刪除此列" title="刪除">×</button></td></tr>`;
+  }
+  h += `</tbody>`;
+  if (cols.some(c=>c.sum)){
+    h += `<tfoot><tr>`;
+    cols.forEach((c,i) => h += c.sum ? `<td class="num" data-sum="${c.k}"></td>` : `<td>${i===0?"合計":""}</td>`);
+    h += `<td></td></tr></tfoot>`;
+  }
+  h += `</table></div><button class="add" data-act="addRow" data-table="${key}"${side?` data-tside="${side}"`:""}>＋ 新增一列</button>`;
+  return h;
+}
+function updateSums(){
+  document.querySelectorAll("table[data-table]").forEach(tb => {
+    const key = tb.dataset.table, ts = tb.dataset.tside;
+    const R = ts ? state.rows[key].filter(r=>(r.side||SIDE[0])===ts) : state.rows[key];
+    tb.querySelectorAll("[data-sum]").forEach(td => {
+      const k = td.dataset.sum, col = COLS[key].find(c=>c.k===k);
+      if (col.t==="chk"){ td.textContent = `${R.filter(r=>r[k]).length}／${R.length}`; td.style.textAlign = "center"; return; }
+      const total = R.reduce((a,r)=>a+num(r[k]),0);
+      td.textContent = col.t==="money" ? money(total) : total.toLocaleString("zh-TW");
+    });
+  });
+}
+
+function renderOverview(){
+  const m = state.meta, dl = daysLeft();
+  const g = state.rows.guests;
+  const coming = g.filter(x=>!declined(x));
+  const attending = g.filter(x=>x.rsvp===RSVP[1]).reduce((a,x)=>a+(num(x.n)||1),0);
+  const invited = coming.reduce((a,x)=>a+(num(x.n)||1),0);
+  const tablesNeeded = Math.ceil(invited / (state.seating.size||10));
+  const est = state.rows.budget.reduce((a,r)=>a+num(r.est),0);
+  const act = state.rows.budget.reduce((a,r)=>a+num(r.act),0);
+  const gifts = g.reduce((a,x)=>a+num(x.gift),0);
+  const big = dl===null ? "—" : dl>0 ? dl : dl===0 ? "今天" : "囍";
+  const lab = dl===null ? "輸入婚期即可開始倒數" : dl>0 ? "天後就是大喜之日" : dl===0 ? "今天就是婚禮！" : "新婚快樂！";
+  let prog = "";
+  TABS.filter(t=>t.list).concat([{id:"cart",zh:"小餐車",list:"cart"},{id:"venue",zh:"場地",list:"venue"},{id:"flowers",zh:"花藝佈置",list:"flowers"}]).forEach(t => {
+    const L = state.lists[t.list], done = L.filter(i=>i.d).length, p = L.length ? Math.round(done/L.length*100) : 0;
+    prog += `<a href="#${t.id}"><span class="serif">${t.zh}</span><span class="bar"><i style="width:${p}%"></i></span><span class="pct">${done}/${L.length}</span></a>`;
+  });
+  return `<header class="head"><h1>我們的婚禮</h1><p class="sub">婚禮準備總覽</p></header>
+  <section class="hero">
+    <div class="days">${big}<small>${lab}</small></div>
+    <div class="fields" data-meta>
+      <label>新郎<input data-m="a" value="${esc(m.a)}" placeholder="姓名"></label>
+      <label>新娘<input data-m="b" value="${esc(m.b)}" placeholder="姓名"></label>
+      <label>婚期<input type="date" data-m="date" value="${esc(m.date)}"></label>
+      <label>宴客場地<input data-m="venue" value="${esc(m.venue)}" placeholder="場地名稱"></label>
+    </div>
+  </section>
+  <section class="stats">
+    <div class="stat"><b>${invited}</b><span>邀請人數（不含不出席）</span></div>
+    <div class="stat"><b>${attending}</b><span>確認出席人數</span></div>
+    <div class="stat"><b>${tablesNeeded}</b><span>所需桌數（每桌 ${state.seating.size} 人）</span></div>
+    <div class="stat"><b>${money(est)}</b><span>預估預算，實際 ${money(act)}</span></div>
+    <div class="stat"><b>${money(gifts)}</b><span>已記錄禮金</span></div>
+  </section>
+  <h2 class="section">準備進度</h2>
+  <div class="prog">${prog}</div>
+  <section class="tips" style="margin-bottom:24px">
+    <h2>資料備份</h2>
+    <p style="margin:0 0 10px">登入同步後資料會存在雲端；沒登入時只存在這台裝置的瀏覽器裡。偶爾下載一份備份比較安心。</p>
+    <div class="dact"><button class="btn" data-act="exportData">下載備份</button>
+    <label class="btn ghost" style="cursor:pointer">匯入備份<input type="file" accept=".json,application/json" data-act="importData" hidden></label></div>
+  </section>
+  <section class="tips">
+    <h2>容易忘記的事</h2>
+    <ul>
+      <li>到戶政事務所辦理結婚登記——在台灣只辦喜宴不算合法結婚，需要兩位證人。</li>
+      <li>向公司申請婚假。</li>
+      <li>提早到銀行換新鈔，準備包紅包。</li>
+      <li>確認小餐車的用電需求，以及場地是否允許外部廠商進場。</li>
+      <li>安排可信任的人負責收禮台，保管好禮金。</li>
+      <li>素食桌、長輩接送，還有當天讓新娘吃點東西。</li>
+    </ul>
+  </section>`;
+}
+
+const CAL_YEAR = 2027;
+const CAL = [[11,"冬","廿四","嫁娶 冠笄 祭祀 祈福 求嗣 雕刻 開光 安香 出行 入學 修造 動土 豎柱 上樑 蓋屋 起基 安門 出火 移徙 入宅 掘井 造畜稠 安葬 破土 除服 成服","開市 納采 訂盟 作灶 造廟 造船 經絡","狗","庚辰","",1],[11,"冬","廿五","嫁娶 訂盟 納采 祭祀 祈福 求嗣 齋醮 安香 出火 修造 起基 蓋屋 合脊 安門 安碓磑 動土 上樑 移徙 入宅","出行 掘井 破土 行喪 安葬","豬","辛巳","",1],[11,"冬","廿六","祭祀 沐浴 破屋 壞垣 餘事勿取","嫁娶 移徙 入宅 探病 出行 蓋屋","鼠","壬午","",0],[11,"冬","廿七","冠笄 納財 掘井 開池 出火 安床 交易 立券 畋獵 結網 理髮 放水","安門 動土 破土 行喪 安葬 成服","牛","癸未","",0],[11,"冬","廿八","納采 訂盟 移徙 入宅 出行 安機械 會親友 祭祀 祈福 齋醮 開光 安香 出火 解除 求醫 針灸 治病 蓋屋 起基 修造 安門 造船 納畜 牧養 移柩 入殮 啟鑽 謝土 修墳 立碑","嫁娶 動土 安床 造橋 掘井","虎","甲申","小寒",0],[11,"冬","廿九","祭祀 入殮 破土 除服 成服 啟鑽 安葬 修墳 立碑 餘事勿取","無","兔","乙酉","",0],[11,"冬","三十","祭祀 解除 餘事勿取","諸事不宜","龍","丙戌","",0],[12,"臘","初一","開市 交易 立券 納財 納畜 造畜稠 入宅 移徙 安床 開光 祈福 求嗣 動土","嫁娶 栽種 安葬 理髮 造廟 作灶 入殮 行喪 造橋","蛇","丁亥","",0],[12,"臘","初二","安床 裁衣 交易 立券 入殮 移柩 安葬 除服 成服","置產 嫁娶 出行 開光 栽種 動土 破土 入宅 治病","馬","戊子","",0],[12,"臘","初三","祭祀 解除 造畜稠 教牛馬 針灸 餘事勿取","嫁娶 動土 開池 安葬","羊","己丑","",0],[12,"臘","初四","沐浴 塑繪 開光 納采 訂盟 開市 交易 立券 納財 起基 動土 定磉 放水 安葬 破土 啟鑽 修墳 立碑 移柩","入宅 安門 祭祀 謝土","猴","庚寅","",0],[12,"臘","初五","嫁娶 出行 理髮 安床 啟鑽 安葬 修墳 開市 交易 立券 納財 開池 牧養","掘井 祈福 謝土 動土 入宅 上樑 修造 作灶","雞","辛卯","",1],[12,"臘","初六","解除 平治道塗 餘事勿取","移徙 入宅 掘井 造廟 栽種 針灸 治病 開池","狗","壬辰","",0],[12,"臘","初七","嫁娶 祭祀 開光 伐木 出火 拆卸 入宅 移徙 修造 動土 上樑 安床 納畜","開市 行喪 栽種 出行 出貨財 安葬 置產 詞訟 治病","豬","癸巳","",1],[12,"臘","初八","嫁娶 納采 訂盟 入宅 移徙 安床 祭祀 祈福 開光 出行 解除 出火 拆卸 動土 納畜 謝土 安葬 破土","伐木 開市 交易 上樑 作灶 安門 蓋屋","鼠","甲午","",1],[12,"臘","初九","祭祀 破屋 壞垣 解除 餘事勿取","開市 動土 破土","牛","乙未","",0],[12,"臘","初十","嫁娶 納采 訂盟 開光 安香 出火 納財 開市 交易 立券 裁衣 蓋屋 起基 修造 動土 安門 移徙 入宅 栽種 牧養 畋獵 掘井 開池 安葬 破土 入殮 除服 成服 立碑","祈福 造廟 祭祀 安床 謝土","虎","丙申","",1],[12,"臘","十一","祭祀 齋醮 入殮 破土 啟鑽 安葬 修墳 立碑 除服 成服","嫁娶 入宅 作灶 納采 訂盟","兔","丁酉","",0],[12,"臘","十二","祭祀 齋醮 納財 捕捉 畋獵","嫁娶 開市 入宅 安床 破土 安葬","龍","戊戌","",0],[12,"臘","十三","納采 訂盟 祭祀 祈福 求嗣 齋醮 沐浴 進人口 會親友 入學 治病 安碓磑 掘井 開池 納畜 牧養 造畜稠","嫁娶 合帳 入宅 行喪 安葬","蛇","己亥","大寒",0],[12,"臘","十四","祭祀 祈福 求嗣 沐浴 問名 交易 納財 入殮 移柩 安葬 修墳 立碑 謝土 造畜稠 教牛馬","入宅 置產 嫁娶 動土 栽種 開市 開光 動土 破土","馬","庚子","",0],[12,"臘","十五","祭祀 教牛馬 造畜稠 會親友 解除 餘事勿取","嫁娶 入宅 出行 動土 破土 安葬 行喪","羊","辛丑","",0],[12,"臘","十六","嫁娶 開光 解除 出火 拆卸 修造 進人口 入宅 移徙 安床 栽種 入殮 修墳 動土 除服 成服","作灶 安葬 祭祀 開市 納采 訂盟 納畜 謝土 出行 探病","猴","壬寅","",1],[12,"臘","十七","出行 起基 安床 納財 交易 立券 嫁娶 栽種 入殮 移柩 安葬","掛匾 入宅 上樑 祈福 詞訟 作梁 作灶 開池 安門 動土 破土 掘井","雞","癸卯","",1],[12,"臘","十八","平治道塗 餘事勿取","開光 嫁娶 開倉 出貨財 造船 安葬 探病","狗","甲辰","",0],[12,"臘","十九","嫁娶 訂盟 納采 會親友 祭祀 安機械 移徙 入宅 蓋屋 安床 起基 定磉 安香 出火 掛匾 拆卸 置產","開市 出行 安葬 行喪","豬","乙巳","",1],[12,"臘","二十","沐浴 捕捉 畋獵 理髮 整手足甲 入殮 除服 成服 破土 安葬 謝土 立碑 修墳 啟鑽","納采 訂盟 嫁娶 上樑 開市 齋醮 蓋屋 安門","鼠","丙午","",0],[12,"臘","廿一","祭祀 破屋 壞垣 餘事勿取","齋醮 嫁娶 開市","牛","丁未","",0],[12,"臘","廿二","沐浴 開倉 出貨財 開市 交易 立券 納財 栽種 納畜 牧養 畋獵 入殮 破土 安葬","祈福 嫁娶 安床 入宅 造船","虎","戊申","",0],[12,"臘","廿三","祭祀 沐浴 補垣 塞穴 斷蟻 解除 餘事勿取","造廟 入宅 修造 安葬 行喪 嫁娶","兔","己酉","",0],[12,"臘","廿四","嫁娶 納采 訂盟 問名 祭祀 冠笄 裁衣 會親友 進人口 納財 捕捉 作灶","開市 安床 安葬 修墳","龍","庚戌","",1],[12,"臘","廿五","訂盟 納采 會親友 祭祀 齋醮 沐浴 塑繪 出火 開光 豎柱 上樑 開市 交易 立券 作梁 開柱眼 伐木 架馬 安門 安床 拆卸 牧養 造畜稠 掘井","造廟 嫁娶 出行 動土 安葬 行喪","蛇","辛亥","",0],[12,"臘","廿六","交易 立券 納財 安床 裁衣 造畜稠 安葬 謝土 啟鑽 除服 成服 修墳 立碑 移柩 入殮","開光 嫁娶 開市 動土 破土","馬","壬子","",0],[12,"臘","廿七","祭祀 解除 教牛馬 會親友 餘事勿取","破土 動土 安葬","羊","癸丑","",0],[12,"臘","廿八","納采 訂盟 移徙 納財 開市 交易 立券 入宅 會親友 解除 求醫 治病 入學 安床 安門 安香 出火 拆卸 掃舍 掛匾 開生墳 合壽木 破土 修墳 啟鑽 入殮","探病 祭祀 出行 上樑 蓋屋 謝土 安葬","猴","甲寅","立春",0],[12,"臘","廿九","嫁娶 祭祀 祈福 求嗣 開光 出行 出火 拆卸 動土 上樑 進人口 入宅 移徙 安床 開市 交易 立券 掛匾 入殮 破土 安葬 啟鑽 除服 成服","無","雞","乙卯","",1],[1,"正","初一","嫁娶 冠笄 納采 出行 會親友 上樑 安機械 安床 牧養 畋獵 祭祀 祈福 開光 修造 安門 蓋屋 起基","入宅 作灶 治病 安葬 移徙","狗","丙辰","",1],[1,"正","初二","修飾垣牆 平治道塗 祭祀 餘事勿取","諸事不宜","豬","丁巳","",0],[1,"正","初三","造車器 納采 訂盟 祭祀 祈福 求嗣 移徙 出行 開市 出火 入宅 立券 交易 安門 安床 安葬 謝土","開光 蓋屋 動土 作灶 栽種","鼠","戊午","",0],[1,"正","初四","動土 入殮 嫁娶 移柩 安葬 破土","開市 作灶 安床 入宅 上樑 裁衣","牛","己未","",1],[1,"正","初五","求醫 治病 破屋 壞垣 餘事勿取","開市 嫁娶","虎","庚申","",0],[1,"正","初六","祭祀 齋醮 沐浴 開生墳 除服 成服 移柩 入殮 破土 安葬 合壽木","開市 嫁娶 安床 會親友 入宅 作灶 上樑","兔","辛酉","",0],[1,"正","初七","祭祀 塞穴 結網 破土 謝土 安葬 移柩 除服 成服 餘事勿取","嫁娶 入宅","龍","壬戌","",0],[1,"正","初八","祭祀 沐浴 理髮 作灶 結網 栽種","嫁娶 詞訟 行喪 安葬 牧養 伐木 作梁 開市 納畜 造畜稠","蛇","癸亥","",0],[1,"正","初九","嫁娶 祭祀 開光 祈福 求嗣 出行 開市 交易 立券 動土 納財 掘井 會親友","入宅 安葬 伐木 作梁 納畜 造畜稠 作灶","馬","甲子","",1],[1,"正","初十","祭祀 祈福 求嗣 納畜 入殮 啟鑽 謝土 除服 成服","栽種 開光 出行 針灸 嫁娶 入宅 動土 破土","羊","乙丑","",0],[1,"正","十一","開光 解除 伐木 豎柱 上樑 交易 立券 納畜 入殮 移柩 安葬","入宅 出行 移徙 祭祀 嫁娶 動土 破土 作灶","猴","丙寅","",0],[1,"正","十二","祭祀 祈福 求嗣 開光 嫁娶 出行 解除 伐木 拆卸 進人口 安床 動土 起基 上樑 栽種 納畜 破土 謝土 啟鑽 安葬","移徙 入宅 出火 作灶 掘井","雞","丁卯","",1],[1,"正","十三","會親友 冠笄 安床 安機械 祭祀 祈福 求嗣 經絡","嫁娶 開市 動土 作灶 安葬","狗","戊辰","",0],[1,"正","十四","作灶 解除 平治道塗 餘事勿取","祭祀 祈福 安葬 安門","豬","己巳","雨水",0],[1,"正","十五","嫁娶 祭祀 冠笄 修飾垣牆 置產","經絡 探病 蓋屋 作灶 動土","鼠","庚午","",1],[1,"正","十六","納采 嫁娶 祭祀 祈福 出行 修造 動土 移徙 入宅 安葬 破土","開市 齋醮","牛","辛未","",1],[1,"正","十七","祭祀 沐浴 解除 理髮 掃舍 破屋 壞垣 餘事勿取","嫁娶 安葬","虎","壬申","",0],[1,"正","十八","納采 訂盟 祭祀 祈福 安香 出火 修造 出行 開市 移徙 入宅 動土 安葬 破土","安床 作灶 造船 會親友","兔","癸酉","",0],[1,"正","十九","塞穴 結網 取漁 畋獵","嫁娶 安門 移徙 入宅 安葬","龍","甲戌","",0],[1,"正","二十","納采 祭祀 祈福 出行 會親友 修造 動土 移徙 入宅","嫁娶 開市 安葬 破土","蛇","乙亥","",0],[1,"正","廿一","納采 嫁娶 祭祀 祈福 出行 開市 會親友 動土 破土 啟鑽","移徙 入宅 出火 安門 安葬","馬","丙子","",1],[1,"正","廿二","祭祀 祈福 求嗣 齋醮 入殮 除服 成服 移柩 安葬 啟鑽","嫁娶 動土 開光 蓋屋 破土","羊","丁丑","",0],[1,"正","廿三","納采 會親友 豎柱 上樑 立券 入殮 移柩 安葬 啟鑽","祭祀 移徙 入宅 動土 破土","猴","戊寅","",0],[1,"正","廿四","祭祀 祈福 齋醮 出行 開市 立券 動土 移徙 入宅 破土 安葬","開光 嫁娶 作灶 掘井 納畜","雞","己卯","",0],[1,"正","廿五","會親友 求嗣 理髮 冠笄 結網 捕捉 開光","開市 動土 安葬 破土","狗","庚辰","",0],[1,"正","廿六","祭祀 平治道塗 餘事勿取","嫁娶 祈福 掘井 安葬","豬","辛巳","",0],[1,"正","廿七","祈福 求嗣 齋醮 納采 嫁娶 伐木 修造 動土 移徙 入宅 造廟 安機械 開市 入殮 除服 成服 移柩 安葬 破土 謝土","置產 蓋屋 合脊 開光 探病 安門 作灶","鼠","壬午","",1],[1,"正","廿八","入學 習藝 出行 納采 訂盟 嫁娶 會親友 進人口 牧養 捕捉 入殮 移柩 安葬 啟鑽","開光 開市 入宅 動土 蓋屋","牛","癸未","",1],[1,"正","廿九","祭祀 沐浴 求醫 治病 掃舍 破屋 壞垣 解除 餘事勿取","入宅 開市 安葬","虎","甲申","驚蟄",0],[1,"正","三十","祭祀 治病 破屋 壞垣 餘事勿取","諸事不宜","兔","乙酉","",0],[2,"二","初一","嫁娶 祭祀 出行 冠笄 立券 交易 進人口 開市 移徙 修造 動土 安床 入殮 移柩 破土","開光 作灶 齋醮 安葬","龍","丙戌","",1],[2,"二","初二","開市 立券 交易 掛匾 祭祀 祈福 開光 入宅 移徙 安床 拆卸 動土 上樑 進人口","嫁娶 行喪 架馬 作梁 理髮 牧養 安葬 納畜 伐木","蛇","丁亥","",0],[2,"二","初三","理髮 冠笄 嫁娶 進人口","置產 伐木 納畜 造畜稠 安葬 破土 作梁 作灶 開生墳","馬","戊子","",1],[2,"二","初四","嫁娶 祭祀 開光 祈福 求嗣 出火 入宅 移徙 安床 拆卸 動土 破土 謝土","合帳 開市 安葬 入殮","羊","己丑","",1],[2,"二","初五","安床 伐木 拆卸 修造 動土 上樑 立券 交易 栽種 納畜 牧養 入殮 安葬","嫁娶 祭祀 開光 出行 出火 移徙 入宅 安門","猴","庚寅","",0],[2,"二","初六","祭祀 祈福 求嗣 齋醮 嫁娶 冠笄 出行 開市 交易 會親友 教牛馬 除服 成服 啟鑽 安葬 移柩","動土 移徙 入宅","雞","辛卯","",1],[2,"二","初七","塞穴 整手足甲 解除 捕捉 畋獵 結網 餘事勿取 諸事不宜","嫁娶 作灶 掘井 安葬","狗","壬辰","",0],[2,"二","初八","納財 開市 立券 交易 開光 安床 上樑 蓋屋 修造 起基","動土 破土 安葬 行喪 赴任 出行 嫁娶 入宅 移徙 謝土 詞訟","豬","癸巳","",0],[2,"二","初九","祭祀 祈福 嫁娶 冠笄 修飾垣牆 置產 平治道塗","開倉 出貨財 蓋屋 作灶 開市 交易 立券 栽種","鼠","甲午","",1],[2,"二","初十","嫁娶 祭祀 開光 祈福 求嗣 出行 出火 進人口 入宅 移徙 安床 拆卸 修造 安門 掛匾 納財 掃舍","動土 伐木 安葬 行喪","牛","乙未","",1],[2,"二","十一","嫁娶 開光 祭祀 祈福 求嗣 出行 出火 入宅 移徙 解除 栽種 伐木 破土 謝土 安葬","開市 交易 作灶 納財 上樑 安床 蓋屋 造船","虎","丙申","",1],[2,"二","十二","破屋 壞垣 求醫 治病 餘事勿取","開光 嫁娶","兔","丁酉","",0],[2,"二","十三","納采 交易 立券 安床 安機械 安葬 移柩 動土 破土 立碑","嫁娶 開光 作灶","龍","戊戌","",0],[2,"二","十四","祭祀 祈福 求嗣 齋醮 沐浴 開光 理髮 經絡 解除 治病 立碑 栽種 牧養 掘井 開池","嫁娶 定磉 合壽木 安葬 行喪","蛇","己亥","春分",0],[2,"二","十五","納財 交易 立券 栽種 捕捉 結網 取漁 進人口 教牛馬 理髮","入宅 蓋屋 豎柱 安葬","馬","庚子","",0],[2,"二","十六","嫁娶 訂盟 納采 祭祀 祈福 出行 修造 動土 移徙 入宅 破土 出火 安門 安床 上樑 立碑 移柩","開市 交易 合帳 安葬","羊","辛丑","",1],[2,"二","十七","冠笄 立券 交易 修造 動土 安機械 入殮 安葬 破土","嫁娶 祈福 出火 入宅","猴","壬寅","",0],[2,"二","十八","祭祀 會親友 出行 立券 交易 冠笄 納財","嫁娶 動土 掘井 起基 定磉 破土","雞","癸卯","",0],[2,"二","十九","祭祀 沐浴 解除 掃舍 塞穴 牧養","嫁娶 安葬 行喪 安門","狗","甲辰","",0],[2,"二","二十","納財 開市 交易 立券 開光 針灸 會親友 理髮 安床 造倉 結網","移徙 入宅 栽種","豬","乙巳","",0],[2,"二","廿一","嫁娶 冠笄 會親友 安機械 納財 交易 立券 置產","開市 蓋屋 治病 作灶","鼠","丙午","",1],[2,"二","廿二","嫁娶 造車器 納采 訂盟 祭祀 祈福 安機械 移徙 入宅 開市 立券 破土 安葬","納畜 理髮 合壽木","牛","丁未","",1],[2,"二","廿三","祈福 齋醮 出行 移徙 入宅 修造 動土 破土 安葬","納采 開光 安床 嫁娶 開市","虎","戊申","",0],[2,"二","廿四","破屋 壞垣 餘事勿取","嫁娶 移徙 開市 入宅","兔","己酉","",0],[2,"二","廿五","嫁娶 冠笄 祭祀 出行 會親友 修造 動土 入殮 破土","塑繪 開光 造橋 除服 成服","龍","庚戌","",1],[2,"二","廿六","開光 求嗣 出行 納采 冠笄 出火 拆卸 起基 修造 動土 上樑 移徙 造船 開市 交易 立券 納財","祈福 嫁娶 安葬 破土","蛇","辛亥","",0],[2,"二","廿七","理髮 冠笄 嫁娶 進人口 栽種 捕捉 針灸","納財 開市 安葬 破土","馬","壬子","",1],[2,"二","廿八","開光 祈福 求嗣 出行 解除 伐木 蓋屋 起基 修造 架馬 安門 移徙 入宅 造廟 除服 成服 移柩 謝土 納畜 牧養","納采 動土 開市 交易","羊","癸丑","",0],[2,"二","廿九","裁衣 經絡 伐木 開柱眼 拆卸 修造 動土 上樑 合脊 合壽木 入殮 除服 成服 移柩 破土 安葬 啟鑽 修墳 立碑","祭祀 嫁娶 出行 掘井","猴","甲寅","清明",0],[2,"二","三十","祭祀 裁衣 冠笄 安床 交易 立券 開池 補垣 塞穴 入殮 破土 啟鑽 安葬 謝土 除服 成服","嫁娶 掘井 探病 開市 開光 栽種","雞","乙卯","",0],[3,"三","初一","祭祀 出行 教牛馬 掃舍 餘事勿取","開光 伐木 安葬 破土","狗","丙辰","",0],[3,"三","初二","祭祀 祈福 求嗣 開光 納采 訂盟 解除 栽種 納畜 牧養 掃舍 進人口","修墳 造橋 作灶 出行 安葬 蓋屋 入宅","豬","丁巳","",0],[3,"三","初三","開光 出行 交易 塞穴 嫁娶 理髮 開市 安床","祈福 出火 置產 動土 破土 安葬 修造 上樑 置產 入宅","鼠","戊午","",1],[3,"三","初四","祭祀 作灶 畋獵 結網 修飾垣牆 平治道塗 餘事勿取","嫁娶 安床 治病","牛","己未","",0],[3,"三","初五","沐浴 祭祀 解除 安葬 破土 謝土 移柩 餘事勿取","齋醮 開光 嫁娶 入宅 上樑","虎","庚申","",0],[3,"三","初六","祭祀 解除 入殮 移柩 啟鑽 安葬 整手足甲 捕捉 畋獵 取漁 除服 成服 掃舍 謝土 齋醮","動土 破土","兔","辛酉","",0],[3,"三","初七","祭祀 沐浴 解除 破屋 壞垣 求醫 治病 餘事勿取","嫁娶 開市","龍","壬戌","",0],[3,"三","初八","沐浴 塞穴 畋獵 結網 取漁 掃舍 餘事勿取","祈福 安葬","蛇","癸亥","",0],[3,"三","初九","開市 交易 立券 掛匾 祭祀 開光 祈福 求嗣 安床 解除 修造 安葬","納采 問名 訂盟 嫁娶 入宅 開倉 出火 動土 破土 納畜 伐木","馬","甲子","",0],[3,"三","初十","祭祀 修門 取漁 納財 納畜 餘事勿取","嫁娶 入宅","羊","乙丑","",0],[3,"三","十一","安香 出火 納采 訂盟 嫁娶 開市 立券 交易 掛匾 開光 出行 解除 安床 栽種 置產 拆卸 修造 動土","作灶 安葬 祭祀 入殮","猴","丙寅","",1],[3,"三","十二","祭祀 出行 修造 動土 合帳 造畜稠 安床 移徙 入殮 移柩 破土 啟鑽 安葬 開生墳 合壽木 補垣 塞穴","入宅 作灶 理髮 開光 安門","雞","丁卯","",0],[3,"三","十三","祭祀 修飾垣牆 餘事勿取","開光 修造 動土 破土","狗","戊辰","",0],[3,"三","十四","嫁娶 祭祀 祈福 求嗣 齋醮 開光 出火 移徙 入宅 豎柱 上樑 會親友 蓋屋 起基 治病 安門 造車器 掘井 開池","納采 出行 修墳 安葬 開市 立券 作灶","豬","己巳","穀雨",1],[3,"三","十五","祭祀 塑繪 開光 納采 嫁娶 開市 出行 會親友 安床 結網 除服 成服 啟鑽 安葬 移柩","祈福 入宅 蓋屋 動土 破土 探病","鼠","庚午","",1],[3,"三","十六","祭祀 作灶 平治道塗 餘事勿取","安床 入宅 安碓磑 栽種","牛","辛未","",0],[3,"三","十七","祭祀 祈福 求嗣 齋醮 沐浴 納畜 入殮 破土 安葬","移徙 入宅 嫁娶 出行 安床","虎","壬申","",0],[3,"三","十八","納采 祭祀 祈福 求嗣 齋醮 出行 起基 蓋屋 定磉 安門 入殮 安葬","嫁娶 開市 納財 出火","兔","癸酉","",0],[3,"三","十九","祭祀 沐浴 解除 求醫 治病 破屋 壞垣 餘事勿取","祈福 齋醮 開市 安葬","龍","甲戌","",0],[3,"三","二十","沐浴 捕捉 畋獵 結網 取漁","祭祀 嫁娶 入宅 作灶 安葬","蛇","乙亥","",0],[3,"三","廿一","祭祀 祈福 求嗣 齋醮 納采 訂盟 開光 豎柱 上樑 開倉 出貨財 蓋屋 起基 定磉 安門 諸事不宜 破土 入殮 啟鑽 謝土","出火 嫁娶 開市","馬","丙子","",0],[3,"三","廿二","祭祀 捕捉 解除 餘事勿取","嫁娶 安葬","羊","丁丑","",0],[3,"三","廿三","納采 嫁娶 出行 開市 立券 納畜 牧養 出火 移徙 入宅","祈福 動土 破土 安葬 入殮","猴","戊寅","",1],[3,"三","廿四","祭祀 祈福 求嗣 齋醮 冠笄 作灶 納財 交易","開光 嫁娶 掘井 安葬 安門 探病","雞","己卯","",0],[3,"三","廿五","祭祀 解除 教牛馬 出行 餘事勿取","動土 破土 行喪 開光 作梁 安葬 探病","狗","庚辰","",0],[3,"三","廿六","沐浴 齋醮 解除 求醫 治病 會親友 造畜稠 栽種 理髮 掃舍","開市 嫁娶 移徙 入宅 掘井 安葬","豬","辛巳","",0],[3,"三","廿七","求嗣 出行 解除 訂盟 納采 嫁娶 會親友 進人口 安床 開市 交易 納畜 牧養 入殮 除服 成服 移柩 安葬 啟鑽","祈福 修造 動土 破土 謝土","鼠","壬午","",1],[3,"三","廿八","祭祀 作灶 平治道塗 餘事勿取","嫁娶 安葬 動土 安床 治病","牛","癸未","",0],[3,"三","廿九","造車器 祭祀 祈福 求嗣 齋醮 開市 交易 安機械 雕刻 開光 蓋屋 合脊 起基 定磉 安門 納畜 安葬 開生墳 立碑 謝土","入宅 動土 開倉 出貨財","虎","甲申","",0],[4,"四","初一","祭祀 祈福 開光 求嗣 齋醮 納采 訂盟 求醫 治病 起基 定磉 造船 取漁 解除 安葬 啟鑽 謝土 入殮","開市 動土 掘井 開池","兔","乙酉","立夏",0],[4,"四","初二","祭祀 祈福 求嗣 開光 解除 合帳 冠笄 伐木 架馬 作梁 修造 進人口 嫁娶 裁衣 安床 動土 起基 上樑 豎柱 放水 會親友","無","龍","丙戌","",1],[4,"四","初三","破屋 壞垣 沐浴 解除 餘事勿取","諸事不宜","蛇","丁亥","",0],[4,"四","初四","納采 訂盟 嫁娶 造車器 祭祀 祈福 求嗣 開光 出火 拆卸 修造 動土 進人口 掛匾 入宅 移徙 安床 栽種 入殮 破土 安葬 除服 成服","開市 立券","馬","戊子","",1],[4,"四","初五","開市 交易 立券 祭祀 祈福 開光 動土 安床 出行 栽種 納畜 牧養 豎柱 上樑 解除 破土","嫁娶 掘井 入宅 移徙 安葬","羊","己丑","",0],[4,"四","初六","解除 出行 納采 冠笄 豎柱 上樑 移徙 作灶 進人口 入宅 納畜 牧養","祭祀 伐木 架馬 安床 修造 動土 安葬 修墳 破土","猴","庚寅","",0],[4,"四","初七","祭祀 祈福 求嗣 開光 出行 開市 交易 立券 栽種 安床 納畜 移徙 起基 動土 定磉 造倉 置產 破土 啟鑽 修墳","入宅 修造 安門 伐木 入殮 安葬 蓋屋","雞","辛卯","",0],[4,"四","初八","嫁娶 交易 立券 開廁 補垣 塞穴 畋獵 取漁 開生墳","安床 開渠 上樑 修造 開市 開光 入宅 移徙 安床","狗","壬辰","",1],[4,"四","初九","塞穴 斷蟻 結網 畋獵 餘事勿取","嫁娶 安葬 入宅 出行 動土 詞訟","豬","癸巳","",0],[4,"四","初十","納采 訂盟 嫁娶 祭祀 祈福 求嗣 開光 解除 出行 出火 入宅 移徙 栽種 納畜 牧養 動土 破土 入殮 安葬","作灶 安床 開倉 蓋屋","鼠","甲午","",1],[4,"四","十一","開光 納采 裁衣 冠笄 安床 作灶 進人口 造倉 塞穴","嫁娶 栽種 修造 動土 出行 伐木 作梁 安葬 謝土","牛","乙未","",0],[4,"四","十二","納采 嫁娶 裁衣 理髮 出行 修造 動土 進人口 開市 交易 立券 掛匾 移徙 上樑 栽種 納畜","伐木 安葬 安床 祭祀 祈福","虎","丙申","",1],[4,"四","十三","開市 交易 立券 掛匾 祭祀 祈福 齋醮 出行 蓋屋 起基 修造 動土 定磉 安床 安機械 安葬 破土 啟鑽 除服 成服 立碑","作灶 嫁娶 移徙 入宅 理髮","兔","丁酉","",0],[4,"四","十四","嫁娶 納采 訂盟 祭祀 祈福 求嗣 開光 出火 出行 拆卸 動土 修造 進人口 入宅 移徙 安床 解除 掛匾 栽種 破土 謝土 入殮 移柩 安葬","開市 立券 造船 合壽木","龍","戊戌","",1],[4,"四","十五","祭祀 沐浴 解除 破屋 壞垣 餘事勿取","開光 安葬","蛇","己亥","",0],[4,"四","十六","訂盟 納采 嫁娶 解除 祭祀 祈福 求嗣 開光 出行 出火 拆卸 入宅 移徙 安床 栽種 納畜 動土 破土 謝土 安葬 修墳","作灶 開市 經絡","馬","庚子","小滿",1],[4,"四","十七","祭祀 祈福 求嗣 開光 訂盟 納采 解除 動土 起基 進人口 開市 交易 立券 納財 造倉 開池 栽種 納畜 破土 安葬","安床 上樑 裁衣 入宅 嫁娶","羊","辛丑","",0],[4,"四","十八","祭祀 結網 捕捉 餘事勿取","探病 嫁娶 開市","猴","壬寅","",0],[4,"四","十九","祭祀 祈福 求嗣 開光 納采 訂盟 嫁娶 出行 動土 破土 會親友 開市 交易 立券 習藝 拆卸 起基 安碓磑 放水 開池 造倉 開渠 栽種 謝土 啟鑽 修墳 立碑","入宅 安門 安葬","雞","癸卯","",1],[4,"四","二十","嫁娶 冠笄 祭祀 出行 移徙 入宅 作灶 造車器 補垣 塞穴 開廁 破土 啟鑽 除服 成服 入殮","蓋屋 造橋 安門 安葬 上樑","狗","甲辰","",1],[4,"四","廿一","祭祀 解除 斷蟻 會親友 餘事勿取","嫁娶 安葬","豬","乙巳","",0],[4,"四","廿二","嫁娶 納采 訂盟 祭祀 祈福 治病 造車器 修造 動土 移徙 入宅","開市 出行 安床 作灶 安葬","鼠","丙午","",1],[4,"四","廿三","嫁娶 納采 訂盟 會親友 安機械 結網 冠笄 祭祀 求嗣 進人口 經絡","開市 作灶 動土 行喪 安葬","牛","丁未","",1],[4,"四","廿四","祭祀 沐浴 移徙 破土 安葬 掃舍 平治道塗","祈福 嫁娶 入宅 安床 作灶","虎","戊申","",0],[4,"四","廿五","祭祀 祈福 齋醮 求嗣 安機械 納畜 移徙 入宅 塑繪 開光 起基 豎柱 上樑 作灶 安門 安香 出火 蓋屋 啟鑽 安葬","動土 破土 嫁娶 嫁娶","兔","己酉","",0],[4,"四","廿六","嫁娶 納采 訂盟 齋醮 開光 祭祀 祈福 求醫 治病 會親友 動土 解除 捕捉 納畜 牧養 入殮 破土 安葬","移徙 入宅 蓋屋 架馬","龍","庚戌","",1],[4,"四","廿七","祭祀 沐浴 解除 破屋 壞垣 餘事勿取","行喪 安葬","蛇","辛亥","",0],[4,"四","廿八","沐浴 掃舍 餘事勿取","齋醮 開市 嫁娶 作灶","馬","壬子","",0],[4,"四","廿九","開市 交易 立券 安機械 會親友 開光 求醫 治病 蓋屋 起基 修造 動土 定磉 豎柱 上樑 安門 作灶 放水 開廁 開池 栽種 牧養 造畜稠 破土 安葬 立碑","嫁娶 出火 移徙 入宅","羊","癸丑","",0],[4,"四","三十","栽種 捕捉 畋獵 餘事勿取","開市 動土 祭祀 齋醮 安葬 探病","猴","甲寅","",0],[5,"五","初一","嫁娶 祭祀 祈福 求嗣 齋醮 訂盟 納采 解除 出行 動土 破土 習藝 針灸 理髮 會親友 起基 修造 豎柱 定磉 安床 拆卸 納畜 牧養 放水 除服 成服 修墳 立碑","開市 入宅 探病 出火 蓋屋","雞","乙卯","",1],[5,"五","初二","餘事勿取","無","狗","丙辰","芒種",0],[5,"五","初三","修造 動土 起基 安門 安床 栽種 築堤 補垣 造畜稠","嫁娶 掘井 入宅 移徙 出火 出行 行喪 安葬 開光 理髮 進人口","豬","丁巳","",0],[5,"五","初四","祭祀 教牛馬 斷蟻 餘事勿取","齋醮 移徙 入宅 動土","鼠","戊午","",0],[5,"五","初五","納采 訂盟 嫁娶 祭祀 祈福 開市 納財 立券 移徙 出行 修造 動土 起基 定磉 豎柱 拆卸 掃舍 放水 安香 安床 造船 開池 掘井 造畜稠 栽種","行喪 安葬 破土 作灶 伐木 齋醮","牛","己未","",1],[5,"五","初六","嫁娶 開光 祭祀 祈福 出行 解除 移徙 入宅 開市 納財 起基 修造 豎柱 上樑 蓋屋 作灶 出火 安香 補垣 塞穴 拆卸 放水 掃舍 造倉 造船 栽種 安葬","納采 訂盟 安床 謝土 破土 動土","虎","庚申","",1],[5,"五","初七","嫁娶 祭祀 理髮 作灶 修飾垣牆 平治道塗 整手足甲 沐浴 冠笄","破土 出行 栽種","兔","辛酉","",1],[5,"五","初八","嫁娶 納采 訂盟 祭祀 祈福 求嗣 開光 出火 出行 拆卸 修造 動土 進人口 入宅 移徙 安床 交易 立券 掛匾 納財 入殮 安葬 啟鑽 除服 成服","掘井 破土","龍","壬戌","",1],[5,"五","初九","畋獵 捕捉 結網 取漁 祭祀 沐浴 餘事勿取","嫁娶 開市 安葬 啟鑽 行喪","蛇","癸亥","",0],[5,"五","初十","祭祀 破屋 壞垣 餘事勿取","移徙 入宅 開倉 出貨財","馬","甲子","",0],[5,"五","十一","祭祀 齋醮 塑繪 開光 出行 修造 動土 造畜稠 安床 放水 掘井 開池 開廁 結網 破土","出火 入宅","羊","乙丑","",0],[5,"五","十二","開市 交易 立券 掛匾 開光 解除 拆卸 動土 安床 修造 上樑 置產 栽種 破土 安葬","作灶 出火 祭祀 嫁娶 入宅","猴","丙寅","",0],[5,"五","十三","祭祀 結網 餘事勿取","入宅 出行 掘井 安葬","雞","丁卯","",0],[5,"五","十四","嫁娶 納采 訂盟 冠笄 造車器 祭祀 開光 祈福 求嗣 出行 解除 伐木 出火 入宅 拆卸 修造 動土 上樑 安床 栽種 破土","行喪 置產 安葬","狗","戊辰","",1],[5,"五","十五","嫁娶 合帳 裁衣 冠笄 伐木 上樑 出火 拆卸 移徙 修造 動土 安門 納財 築堤 栽種 塞穴","安床 祈福 出行 安葬 行喪 開光","豬","己巳","",1],[5,"五","十六","出行 教牛馬 割蜜 餘事勿取","齋醮 蓋屋 動土 破土","鼠","庚午","",0],[5,"五","十七","嫁娶 祭祀 祈福 求嗣 開光 出行 解除 出火 拆卸 修造 進人口 入宅 移徙 動土 安床 納畜 栽種 納財 交易 立券 掛匾 造畜稠","安葬 開生墳 行喪","牛","辛未","夏至",1],[5,"五","十八","安機械 祭祀 祈福 求嗣 沐浴 解除 納采 開市 修造 豎柱 上樑 開柱眼 安碓磑 歸岫 補垣 塞穴 拆卸 放水 出火 掃舍 開生墳 合壽木 安葬 謝土 啟鑽 除服 成服","嫁娶 安床 作灶 動土 破土 造船","虎","壬申","",0],[5,"五","十九","祭祀 沐浴 理髮 整手足甲 修飾垣牆 平治道塗 餘事勿取","開市 入宅 出行 修造 詞訟","兔","癸酉","",0],[5,"五","二十","嫁娶 納采 祭祀 祈福 出行 立券 移徙 入宅 動土 破土 安葬","開光 作灶 蓋屋 架馬 開倉","龍","甲戌","",1],[5,"五","廿一","納采 訂盟 冠笄 祭祀 祈福 齋醮 出行 修造 動土 移徙 入宅 安香 出火 拆卸 蓋屋 起基 豎柱 上樑 定磉 安門 開池","嫁娶 開市 合壽木 安葬","蛇","乙亥","",0],[5,"五","廿二","祭祀 沐浴 破屋 壞垣 餘事勿取","入宅 嫁娶 移徙","馬","丙子","",0],[5,"五","廿三","嫁娶 安機械 交易 出行 祭祀 祈福 求嗣 齋醮 塑繪 開光 合帳 裁衣 放水 開池 掘井","作灶 理髮 造橋 行喪 安葬","羊","丁丑","",1],[5,"五","廿四","納采 冠笄 求醫 治病 開市 立券 修造 動土 安機械 破土 安葬","齋醮 祭祀 移徙 入宅 上樑 嫁娶","猴","戊寅","",0],[5,"五","廿五","祭祀 作灶 餘事勿取","開市 安葬 破土 修墳 掘井","雞","己卯","",0],[5,"五","廿六","祭祀 祈福 求嗣 齋醮 安香 解除 移徙 入宅 會親友 求醫 治病 動土 破土 開生墳 合壽木","合帳 上樑 經絡 安葬 入殮","狗","庚辰","",0],[5,"五","廿七","嫁娶 冠笄 修造 動土 作灶 移徙 入宅 補垣 塞穴 納畜 牧養 架馬 起基 定磉 開池 造船","祈福 開光 掘井 開市 安葬","豬","辛巳","",1],[5,"五","廿八","祭祀 交易 納財","齋醮 開渠 上樑 動土 破土","鼠","壬午","",0],[5,"五","廿九","嫁娶 訂盟 納采 冠笄 會親友 安機械 造車器 祭祀 出行 納財 入宅 安香 出火 入學 塑繪 開光 拆卸 起基 修造 動土 牧養 栽種 安門 開廁","行喪 伐木 作梁 作灶","牛","癸未","",1],[6,"六","初一","開光 求嗣 出行 冠笄 嫁娶 伐木 架馬 開柱眼 修造 移徙 入宅 開市 交易 立券 安香 出火 掛匾 起基 開生墳 合壽木 入殮 除服 成服 移柩 安葬","安床 出貨財 作灶 動土 破土","虎","甲申","",1],[6,"六","初二","祭祀 沐浴 理髮 嫁娶 作灶 整手足甲 掃舍 修飾垣牆 平治道塗","齋醮 出行 治病 合壽木","兔","乙酉","",1],[6,"六","初三","安機械 移徙 入宅 出行 祭祀 祈福 齋醮 納采 訂盟 安香 出火 解除 會親友 修造 動土 拆卸 起基 定磉 蓋屋 安床 破土 安葬 入殮 立碑","開市 伐木 作梁 作灶","龍","丙戌","",0],[6,"六","初四","祭祀 沐浴 捕捉 結網 畋獵 取漁 餘事勿取","開市 交易 嫁娶 安葬 行喪","蛇","丁亥","小暑",0],[6,"六","初五","解除 祭祀 理髮 入殮 安葬 破土","嫁娶 開市 出火 作灶 置產 齋醮 入宅 移徙 安門","馬","戊子","",0],[6,"六","初六","破屋 壞垣 餘事勿取","諸事不宜","羊","己丑","",0],[6,"六","初七","開市 交易 立券 納財 動土 開光 出行 嫁娶 納采 訂盟 入學 開倉 出貨財 納畜 牧養 栽種 破土 啟鑽 安葬 立碑","入宅 移徙 作灶 祭祀 謝土","猴","庚寅","",1],[6,"六","初八","嫁娶 納采 訂盟 祭祀 祈福 求嗣 開光 出火 出行 拆卸 修造 動土 進人口 開市 交易 立券 掛匾 入宅 移徙 安床 栽種 入殮 破土 謝土 安葬","掘井 伐木 納畜 合壽木","雞","辛卯","",1],[6,"六","初九","祭祀 冠笄 作灶 交易 納財 栽種 結網 納畜 牧養 進人口","開渠 造船 安床 安葬 破土 出行 修墳 掘井 開市 開生墳","狗","壬辰","",0],[6,"六","初十","嫁娶 訂盟 祭祀 祈福 求嗣 納采 裁衣 冠笄 開光 安床 作梁 修造 動土 作灶 起基 上樑 蓋屋 納畜 牧養","移徙 栽種 出行 行喪 破土 安葬 詞訟","豬","癸巳","",1],[6,"六","十一","經絡 祭祀 沐浴 補垣 塞穴 除服 成服 移柩 入殮 啟鑽 立碑","開光 治病 嫁娶 掘井 破土 安葬","鼠","甲午","",0],[6,"六","十二","嫁娶 祭祀 出行 裁衣 冠笄 交易 雕刻 納財 造畜稠 造車器 教牛馬","移徙 入宅 栽種 動土 破土 作灶 安葬 行喪 伐木 上樑","牛","乙未","",1],[6,"六","十三","修造 動土 安機械 祭祀 沐浴 解除 拆卸 治病 作灶 蓋屋 起基 開池 掃舍 造畜稠 開生墳 合壽木 安葬 破土 啟鑽 移柩 入殮 立碑","開市 入宅 出行 安床","虎","丙申","",0],[6,"六","十四","嫁娶 納采 訂盟 造車器 開光 出行 拆卸 起基 安床 除服 成服 開市 交易 立券 栽種 牧養 入殮 移柩 啟鑽","上樑 入宅 修造 動土 破土 祭祀 祈福 齋醮","兔","丁酉","",1],[6,"六","十五","祭祀 嫁娶 畋獵 結網","動土 破土 治病 開渠","龍","戊戌","",1],[6,"六","十六","納采 訂盟 會親友 入學 祭祀 祈福 求嗣 開光 出行 解除 理髮 動土 起基 開市 交易 立券 納財 造倉 栽種 納畜 牧養","嫁娶 作灶 出火 置產 嫁娶 入宅 安葬","蛇","己亥","",0],[6,"六","十七","祭祀 祈福 解除 整手足甲 安床 沐浴 入殮 移柩 破土 啟鑽 安葬 謝土","嫁娶 齋醮 開市 出火 入宅 移徙 出行 作灶 安門 伐木","馬","庚子","",0],[6,"六","十八","破屋 壞垣 解除 餘事勿取","嫁娶 安葬","羊","辛丑","",0],[6,"六","十九","嫁娶 開市 立券 移徙 入宅 安機械 會親友 經絡 安門 安床 掛匾 拆卸 開倉 出貨財 開池 栽種 納畜 牧養 破土 安葬 啟鑽 移柩 入殮 立碑","祭祀 祈福 探病 謝土 造橋","猴","壬寅","",1],[6,"六","二十","嫁娶 訂盟 納采 祭祀 祈福 齋醮 開光 會親友 求醫 治病 蓋屋 起基 豎柱 上樑 安門 安碓磑 築堤 開池 破土 安葬 除服 成服","入宅 開市 掘井 詞訟 合壽木","雞","癸卯","大暑",1],[6,"六","廿一","納采 訂盟 嫁娶 移徙 入宅 出行 祭祀 祈福 齋醮 塑繪 開光 安香 出火 會親友 解除 入學 豎柱 上樑 拆卸 蓋屋 起基 栽種 牧養 納畜","安葬 破土 開市 開倉 出貨財 啟鑽","狗","甲辰","",1],[6,"六","廿二","納采 訂盟 嫁娶 祭祀 沐浴 塑繪 開光 出火 治病 習藝 伐木 蓋屋 豎柱 上樑 安床 作灶 安碓磑 掛匾 掘井 納畜","出行 安葬 造橋","豬","乙巳","",1],[6,"六","廿三","祭祀 入殮 除服 成服 移柩 破土 啟鑽 安葬 塞穴 斷蟻 結網","開市 入宅 嫁娶 開光 蓋屋","鼠","丙午","",0],[6,"六","廿四","祭祀 修造 出行 蓋屋 豎柱 造車器 教牛馬 造畜稠 割蜜","動土 破土 掘井 安葬","牛","丁未","",0],[6,"六","廿五","祭祀 沐浴 塑繪 開光 入學 解除 掃舍 治病 開池 牧養","嫁娶 出行 納采 入宅 作灶","虎","戊申","",0],[6,"六","廿六","納財 開市 交易 立券 出行 祭祀 祈福 求嗣 開光 解除 掃舍 起基 豎柱 安床 移徙 開倉 出貨財 補垣 塞穴 栽種 納畜 牧養","齋醮 入宅 安門 安葬 破土 行喪","兔","己酉","",0],[6,"六","廿七","祭祀 修飾垣牆 平治道塗","開市 動土 破土 嫁娶 修造 安葬","龍","庚戌","",0],[6,"六","廿八","訂盟 納采 祭祀 祈福 開光 安香 出火 立券 安機械 移徙 入宅 豎柱 上樑 會親友 安床 拆卸 掛匾 牧養 教牛馬","嫁娶 安葬 行喪 破土 修墳","蛇","辛亥","",0],[6,"六","廿九","沐浴 理髮 捕捉 入殮 移柩 破土 啟鑽 安葬","出火 嫁娶 入宅 作灶 上樑 動土","馬","壬子","",0],[7,"七","初一","求醫 治病 破屋 壞垣 餘事勿取","嫁娶 出行","羊","癸丑","",0],[7,"七","初二","納采 訂盟 嫁娶 移徙 入宅 出行 開市 交易 立券 納財 會親友 安香 出火 拆卸 蓋屋 起基 安床 作灶 掛匾 安葬 破土 啟鑽 立碑 入殮 移柩","祈福 上樑 開倉 掘井 牧養","猴","甲寅","",1],[7,"七","初三","祭祀 祈福 齋醮 出行 納采 訂盟 安機械 出火 拆卸 修造 動土 起基 移徙 入宅 造廟 入殮 除服 成服 移柩 破土 安葬 謝土","嫁娶 開市 栽種 合壽木","雞","乙卯","",0],[7,"七","初四","祭祀 進人口 納財 納畜 牧養 捕捉 餘事勿取","開市 入宅 安床 動土 安葬","狗","丙辰","",0],[7,"七","初五","祭祀 塑繪 開光 求醫 治病 嫁娶 會親友 放水 掘井 牧養 納畜 開渠 安碓磑","蓋屋 入宅 作灶 入學 安葬 行喪","豬","丁巳","",1],[7,"七","初六","祭祀 塞穴 結網 畋獵 餘事勿取","移徙 開市 入宅 嫁娶 開光 安門","鼠","戊午","",0],[7,"七","初七","開市 納財 祭祀 塑繪 安機械 冠笄 會親友 裁衣 開倉 經絡 納畜 造畜稠 教牛馬 牧養","動土 破土 安葬 治病","牛","己未","立秋",0],[7,"七","初八","祭祀 裁衣 安門 納財 掃舍 出行 進人口 作灶 納畜 造畜稠","安床 動土 安葬 開生墳 合壽木","虎","庚申","",0],[7,"七","初九","祭祀 解除 拆卸 修造 動土 起基 上樑 安床 安門 開渠 開池 入殮 破土 啟鑽","嫁娶 出行 進人口 作灶 入宅 移徙 栽種 赴任","兔","辛酉","",0],[7,"七","初十","納采 訂盟 開光 出行 解除 安香 出火 拆卸 入宅 移徙 修造 上樑 安床 栽種 納畜 會親友 安機械 經絡","伐木 謝土 行喪 祭祀 作灶 動土 破土 安葬 祈福","龍","壬戌","",0],[7,"七","十一","修飾垣牆 平治道塗 祭祀 沐浴 作灶","嫁娶 詞訟 治病 置產 作梁 祈福 安葬 栽種 伐木 安門","蛇","癸亥","",0],[7,"七","十二","嫁娶 祭祀 祈福 求嗣 出火 出行 開光 解除 拆卸 修造 進人口 安香 交易 立券 入宅 移徙 安床 動土 破土 謝土 安葬 入殮 除服 成服","齋醮 開市 開倉 作灶 造船","馬","甲子","",1],[7,"七","十三","破土 安葬 移柩 入殮 祭祀 捕捉 除服 成服 餘事勿取","嫁娶 入宅 開市 交易","羊","乙丑","",0],[7,"七","十四","破屋 壞垣 治病 餘事勿取","祈福 納采 訂盟 嫁娶 入宅 安葬","猴","丙寅","",0],[7,"七","十五","嫁娶 開光 祭祀 祈福 求嗣 安香 出火 解除 伐木 入宅 移徙 安床 開市 交易 立券 栽種 出行 安葬","掘井 理髮 作灶 動土 破土 開池","雞","丁卯","",1],[7,"七","十六","安機械 納采 訂盟 祭祀 祈福 求嗣 開光 普渡 出行 出火 拆卸 修造 動土 進人口 開市 交易 立券 移徙 安床 栽種 上樑 納畜 破土 移柩 安葬","入宅 嫁娶 掘井 牧養","狗","戊辰","",0],[7,"七","十七","嫁娶 祭祀 祈福 求嗣 裁衣 冠笄 經絡 修造 進人口 安床 動土 豎柱 上樑 移徙 交易 立券 栽種 會親友","行喪 安葬 出行 作梁 納畜 伐木 造橋","豬","己巳","",1],[7,"七","十八","嫁娶 納采 訂盟 開光 祭祀 出行 理髮 動土 安床 放水 開渠 栽種 進人口","入宅 上樑 入殮 蓋屋 探病 作灶 安門 安葬 納畜 伐木","鼠","庚午","",1],[7,"七","十九","祭祀 出行 作梁 出火 拆卸 修造 動土 起基 安床 補垣 塞穴 入殮 破土 安葬 移柩 造畜稠","嫁娶 入宅 齋醮 開光 針灸 掘井","牛","辛未","",0],[7,"七","二十","嫁娶 納采 訂盟 祭祀 祈福 求嗣 出行 解除 豎柱 入宅 移徙 納財 上樑 納畜 入殮 安葬 啟鑽","栽種 掘井 動土 安床 破土 置產","虎","壬申","",1],[7,"七","廿一","解除 祭祀 祈福 求嗣 修造 動土 豎柱 上樑 安床 納畜 蓋屋 合脊 起基 入殮 破土 安葬","出火 嫁娶 開光 進人口 出行 詞訟 開市 入宅 移徙 赴任","兔","癸酉","",0],[7,"七","廿二","沐浴 理髮 會親友 塑繪 開光 栽種 牧養 嫁娶 經絡 補垣 塞穴","開市 入宅 動土 破土 安葬 作灶 上樑 安床 開倉 祈福","龍","甲戌","處暑",1],[7,"七","廿三","祭祀 理髮 作灶 沐浴 修飾垣牆 平治道塗","嫁娶 栽種 祈福 造橋 安葬 安門 伐木 作梁","蛇","乙亥","",0],[7,"七","廿四","嫁娶 納采 訂盟 祭祀 祈福 齋醮 普渡 移徙 入宅 出行 安機械 開光 修造 動土 豎柱 上樑 蓋屋 起基 定磉 安門 安葬 破土","開市 立券 置產 作灶 造橋","馬","丙子","",1],[7,"七","廿五","祭祀 普渡 捕捉 解除 結網 畋獵 入殮 破土 安葬","開市 交易 入宅 嫁娶","羊","丁丑","",0],[7,"七","廿六","沐浴 破屋 壞垣 餘事勿取","齋醮 開市","猴","戊寅","",0],[7,"七","廿七","訂盟 納采 祭祀 祈福 安香 出火 開市 立券 入宅 掛匾 造橋 啟鑽 安葬","動土 破土 嫁娶 掘井 安床","雞","己卯","",0],[7,"七","廿八","嫁娶 祭祀 祈福 齋醮 普渡 移徙 入宅 動土 治病 開市 交易 立券 開光 修造 造車器 安香 安床 捕捉 畋獵 結網","納采 訂盟 經絡 行喪 安葬 探病","狗","庚辰","",1],[7,"七","廿九","嫁娶 訂盟 納采 作灶 冠笄 裁衣 會親友 納畜 牧養 安機械 開市 立券 納財 安床","掘井 出行 破土 行喪 安葬","豬","辛巳","",1],[7,"七","三十","嫁娶 訂盟 納采 祭祀 齋醮 普渡 解除 出行 會親友 開市 納財 修造 動土 豎柱 上樑 開光 開倉 出貨財 納畜 牧養 開池 破土 啟鑽","出火 入宅 蓋屋 安門 安葬","鼠","壬午","",1],[8,"八","初一","嫁娶 普渡 祭祀 祈福 補垣 塞穴 斷蟻 築堤 入殮 除服 成服 安葬","動土 破土 掘井 開光 上樑 詞訟","牛","癸未","",1],[8,"八","初二","嫁娶 冠笄 祭祀 沐浴 普渡 出行 納財 掃舍 納畜 赴任","開市 動土 破土 安床 開倉 上樑","虎","甲申","",1],[8,"八","初三","祭祀 沐浴 理髮 整手足甲 冠笄 解除 入殮 移柩 破土 啟鑽 安葬","嫁娶 出行 入宅 開市 安門","兔","乙酉","",0],[8,"八","初四","塑繪 冠笄 嫁娶 會親友 進人口 經絡 裁衣 栽種 納畜 牧養 補垣 塞穴 捕捉","祈福 開市 動土 行喪 安葬","龍","丙戌","",1],[8,"八","初五","出行 沐浴 訂盟 納采 裁衣 豎柱 上樑 移徙 納畜 牧養","嫁娶 安門 動土 安葬","蛇","丁亥","",0],[8,"八","初六","納采 訂盟 嫁娶 祭祀 祈福 普渡 開光 安香 出火 移徙 入宅 豎柱 修造 動土 上樑 起基 蓋屋 安門 造廟 造橋 破土 啟鑽 安葬","開市 立券 納財 作灶","馬","戊子","",1],[8,"八","初七","祭祀 捕捉 畋獵 納畜 牧養 入殮 除服 成服 移柩 破土 安葬 啟鑽","嫁娶 納采 訂盟 開市 入宅","羊","己丑","",0],[8,"八","初八","破屋 壞垣 治病 餘事勿取","行喪 安葬","猴","庚寅","白露",0],[8,"八","初九","祭祀 治病 破屋 壞垣 餘事勿取","諸事不宜","雞","辛卯","",0],[8,"八","初十","嫁娶 納采 訂盟 祭祀 開光 出行 理髮 作梁 出火 拆卸 修造 動土 進人口 入宅 移徙 安床 掛匾 栽種 納畜 破土 安葬 入殮 除服 成服","開市 掘井 開渠 造橋 造船","狗","壬辰","",1],[8,"八","十一","開市 交易 立券 納財 掛匾 栽種 祭祀 祈福 開光 拆卸 動土 安床","嫁娶 破土 進人口 出行 入宅 移徙 出火 納畜 詞訟 安葬","豬","癸巳","",0],[8,"八","十二","嫁娶 祭祀 理髮 進人口 作灶 移柩 冠笄 會親友","開倉 出貨財 伐木 納畜 開市 上樑 蓋屋 破土 啟鑽 栽種","鼠","甲午","",1],[8,"八","十三","祭祀 修墳 除服 成服 啟鑽 移柩 餘事勿取","開市 入宅 嫁娶 動土 破土 安葬","牛","乙未","",0],[8,"八","十四","嫁娶 冠笄 安機械 解除 納畜 牧養 沐浴 伐木 架馬 作梁 安門 掃舍 合壽木 安葬 啟鑽 立碑 修墳","祈福 開光 開市 入宅 動土","虎","丙申","",1],[8,"八","十五","祭祀 出行 沐浴 掃舍 安葬 餘事勿取","動土 破土 置產 掘井","兔","丁酉","",0],[8,"八","十六","嫁娶 納采 祭祀 解除 出行 修造 動土 開市 上樑 安床 整手足甲 掃舍 求醫 治病 起基 定磉 蓋屋 合脊","造廟 行喪 安葬 伐木 作灶 造船","龍","戊戌","",1],[8,"八","十七","納采 訂盟 開市 交易 立券 掛匾 納財 栽種 進人口 入宅 移徙 安床 開光 出火 拆卸 安門 修造","齋醮 嫁娶 行喪 動土 作灶 安葬 破土","蛇","己亥","",0],[8,"八","十八","祭祀 沐浴 修飾垣牆 平治道塗 餘事勿取","嫁娶 入宅 安床 出行","馬","庚子","",0],[8,"八","十九","開光 祈福 求嗣 齋醮 修造 動土 納財 造倉 開廁 栽種 牧養 會親友","作灶 出火 進人口 開渠 入宅 移徙 祭祀","羊","辛丑","",0],[8,"八","二十","開光 解除 拆卸 修造 動土 豎柱 安門 牧養 安葬 修墳 破土 移柩","出火 入宅 移徙 祈福 祭祀 安床 開市 嫁娶 探病","猴","壬寅","",0],[8,"八","廿一","破屋 壞垣 求醫 治病 餘事勿取","移徙 入宅","雞","癸卯","",0],[8,"八","廿二","嫁娶 納采 訂盟 祭祀 祈福 求嗣 開光 出行 出火 拆卸 修造 動土 進人口 入宅 移徙 安床 上樑 合脊 放水 掘井 破土 移柩 謝土 除服 成服","開市 開倉 安門 安葬","狗","甲辰","",1],[8,"八","廿三","嫁娶 納采 訂盟 祭祀 祈福 求嗣 開光 解除 進人口 入宅 移徙 出火 安床 開市 交易 立券 掛匾","安葬 納畜 出行 行喪 伐木 栽種 造廟 造橋","豬","乙巳","秋分",1],[8,"八","廿四","祭祀 冠笄 捕捉 餘事勿取","嫁娶 開市 蓋屋 作梁 合壽木","鼠","丙午","",0],[8,"八","廿五","祭祀 解除 結網 畋獵 取漁 會親友 入學 移柩 啟鑽 除服 成服","開市 祈福 動土 破土 入殮 安葬 造船","牛","丁未","",0],[8,"八","廿六","冠笄 沐浴 出行 修造 動土 移徙 入宅 破土 安葬","嫁娶 開市 祭祀 祈福 齋醮 納采 修墳","虎","戊申","",0],[8,"八","廿七","祭祀 出行","嫁娶 入宅 修造 動土 會親友 破土","兔","己酉","",0],[8,"八","廿八","嫁娶 訂盟 納采 祭祀 祈福 出行 修造 動土 移徙 入宅","針灸 伐木 作梁 造廟 行喪 安葬","龍","庚戌","",1],[8,"八","廿九","出行 開市 交易 立券 安機械 出火 上樑 移徙","嫁娶 安葬 動土 造橋","蛇","辛亥","",0],[9,"九","初一","祭祀 沐浴 修飾垣牆 平治道塗 餘事勿取","齋醮 嫁娶 移徙 出行 上樑 入宅","馬","壬子","",0],[9,"九","初二","嫁娶 造車器 安機械 祭祀 祈福 開光 安香 出火 出行 開市 立券 修造 動土 移徙 入宅 破土 安葬","納采 訂盟 架馬 詞訟 開渠","羊","癸丑","",1],[9,"九","初三","沐浴 捕捉 入殮 除服 成服 破土 啟鑽 安葬","祭祀 嫁娶 安床 開市 入宅 探病 上樑","猴","甲寅","",0],[9,"九","初四","餘事勿取","探病","雞","乙卯","",0],[9,"九","初五","訂盟 納采 祭祀 祈福 安香 出火 修造 動土 上樑 安門 起基 豎柱 定磉 開池 移徙 入宅 立券 破土","嫁娶 造廟 造橋 造船 作灶 安葬","狗","丙辰","",0],[9,"九","初六","開光 求嗣 雕刻 嫁娶 訂盟 納采 出火 拆卸 修造 動土 起基 上樑 放水 移徙 入宅 造倉 造船 開市 開池 納畜 牧養 掛匾","行喪 安葬 合壽木","豬","丁巳","",1],[9,"九","初七","祭祀 嫁娶 捕捉","開光 動土 破土 開市 修造 入宅 安門","鼠","戊午","",1],[9,"九","初八","祭祀 普渡 解除 會親友 捕捉 畋獵 啟鑽 除服 成服 移柩","嫁娶 開市 動土 掘井 開池 安葬","牛","己未","",0],[9,"九","初九","出行 解除 冠笄 嫁娶 伐木 架馬 開柱眼 修造 動土 移徙 入宅 開生墳 合壽木 入殮 移柩 破土 安葬 修墳","祭祀 祈福 開光 開市 安床","虎","庚申","寒露",1],[9,"九","初十","嫁娶 祭祀 祈福 求嗣 動土 安床 掃舍 入殮 移柩 破土 啟鑽 安葬 作灶 整手足甲 補垣 除服 成服","開光 栽種","兔","辛酉","",1],[9,"九","十一","祭祀 祈福 求嗣 開光 出行 解除 上樑 入宅 移徙 安床 安門 納財 納畜 造畜稠","伐木 行喪 破土 嫁娶 安葬 開渠","龍","壬戌","",0],[9,"九","十二","祭祀 開光 出行 解除 理髮 伐木 出火 拆卸 上樑 合脊 安床 造畜稠","嫁娶 安葬 行喪 詞訟 造橋 作灶 破土 動土","蛇","癸亥","",0],[9,"九","十三","納采 訂盟 會親友 沐浴 理髮 裁衣 冠笄 安床 除服 成服 啟鑽 移柩 安葬 開生墳","開市 入宅 出行 嫁娶 修墳 祈福 動土 入宅 安門 謝土 上樑","馬","甲子","",0],[9,"九","十四","解除 祭祀 修飾垣牆 平治道塗 造畜稠 餘事勿取","嫁娶 開市 交易 入宅 入學 安葬","羊","乙丑","",0],[9,"九","十五","入殮 破土 啟鑽 安葬 除服 成服 餘事勿取","開市 入宅 祭祀 置產 補垣 塞穴","猴","丙寅","",0],[9,"九","十六","嫁娶 祭祀 祈福 求嗣 開光 出行 拆卸 修造 動土 上樑 安床 納畜 入殮 破土","入宅 移徙 掘井 理髮 伐木 交易 開市 作灶","雞","丁卯","",1],[9,"九","十七","祭祀 沐浴 破屋 壞垣 餘事勿取","嫁娶 入宅 上樑 出行 安葬","狗","戊辰","",0],[9,"九","十八","祭祀 求嗣 冠笄 進人口 會親友 安門 安床 經絡 納財 牧養 畋獵 放水 割蜜","祈福 齋醮 納采 訂盟 嫁娶 入宅 安葬","豬","己巳","",0],[9,"九","十九","嫁娶 納采 訂盟 開市 交易 立券 掛匾 祭祀 祈福 開光 造車器 出行 入宅 移徙 安床 安門 拆卸 修造 動土 栽種 安葬 破土 啟鑽 除服 成服 入殮 立碑","探病 納畜 伐木 起基 作梁 蓋屋","鼠","庚午","",1],[9,"九","二十","祭祀 冠笄 移徙 會親友 納財 理髮 捕捉","嫁娶 開市 開池 開廁 破土","牛","辛未","",0],[9,"九","廿一","祭祀 祈福 求嗣 齋醮 開光 出行 嫁娶 求醫 治病 動土 破土 入學 起基 掃舍 豎柱 上樑 開倉 出貨財 置產 栽種 牧養 開生墳 謝土 立碑","安門 安床 裁衣 入宅 安葬","虎","壬申","",1],[9,"九","廿二","嫁娶 裁衣 冠笄 合帳 祭祀 出行 安床 移徙 塞穴 入殮 破土 移柩 安葬","開市 栽種 置產 詞訟 安門 掘井 開光","兔","癸酉","",1],[9,"九","廿三","祭祀 造車器 出行 修造 上樑 蓋屋 安門 安床 造畜稠 教牛馬","出貨財 開倉 動土 破土 安葬 行喪 伐木 開渠 栽種","龍","甲戌","",0],[9,"九","廿四","祭祀 開光 出行 解除 伐木 作梁 出火 拆卸 入宅 移徙 安床 修造 造畜稠 掃舍","造廟 嫁娶 掘井 栽種 造橋 作灶 動土","蛇","乙亥","霜降",0],[9,"九","廿五","納采 訂盟 開市 交易 立券 會親友 納畜 牧養 問名 移徙 解除 開廁 入學 起基 安床 開倉 出貨財 安葬 啟鑽 入殮 除服 成服","入宅 上樑 齋醮 出火 謝土","馬","丙子","",0],[9,"九","廿六","祭祀 平治道塗 餘事勿取","嫁娶 開市","羊","丁丑","",0],[9,"九","廿七","捕捉 畋獵 餘事勿取","開市 交易 祭祀 入宅 安葬","猴","戊寅","",0],[9,"九","廿八","嫁娶 納采 訂盟 祭祀 祈福 求嗣 齋醮 開光 安香 出火 造廟 移徙 出行 入宅 起基 豎柱 上樑 安床 納畜 捕捉 納婿 安葬","開市 破土 掘井 合壽木","雞","己卯","",1],[9,"九","廿九","祭祀 沐浴 解除 破屋 壞垣 餘事勿取","開市 嫁娶","狗","庚辰","",0],[10,"十","初一","訂盟 納采 會親友 交易 立券 納財 栽種 納畜 牧養","嫁娶 開市 入宅 祈福 安葬","豬","辛巳","",0],[10,"十","初二","造車器 嫁娶 訂盟 納采 會親友 祭祀 出行 開市 立券 移徙 入宅 破土 安葬","上樑 開光 蓋屋 架馬 合壽木","鼠","壬午","",1],[10,"十","初三","祭祀 作灶 納財 捕捉 畋獵 餘事勿取","動土 破土 開市 安葬","牛","癸未","",0],[10,"十","初四","嫁娶 訂盟 納采 祭祀 祈福 出行 求醫 治病 出火 移徙 入宅","開市 開倉 出貨財 安床 安門 安葬","虎","甲申","",1],[10,"十","初五","冠笄 祭祀 沐浴 作灶 理髮 整手足甲 掃舍 補垣 塞穴 入殮 破土 啟鑽","開光 嫁娶 會親友 栽種 針灸 安葬","兔","乙酉","",0],[10,"十","初六","納采 訂盟 嫁娶 祭祀 祈福 求嗣 置產 求醫 治病 開市 交易 立券 會親友 移徙 豎柱 上樑 蓋屋 合脊 安門 放水 捕捉 納畜","造廟 造船 動土 破土 安葬","龍","丙戌","",1],[10,"十","初七","出行 造車器 造畜稠 解除 冠笄 裁衣 作梁 雕刻 會親友 移徙 入宅 安機械 開市 掃舍","嫁娶 動土 破土 修墳","蛇","丁亥","",0],[10,"十","初八","沐浴 理髮 冠笄 安床 開市 立券 會親友 交易 納財 結網 教牛馬","移徙 入宅 出行 祈福 嫁娶","馬","戊子","",0],[10,"十","初九","祭祀 造畜稠 修飾垣牆 平治道塗 餘事勿取","嫁娶 開市 安床 掘井","羊","己丑","",0],[10,"十","初十","捕捉 結網 入殮 除服 成服 移柩 破土 安葬 啟鑽 立碑","嫁娶 祭祀 入宅 蓋屋 移徙","猴","庚寅","立冬",0],[10,"十","十一","嫁娶 祭祀 祈福 求嗣 開光 出火 出行 拆卸 開市 交易 立券 掛匾 伐木 入宅 移徙 安床 安葬","栽種 掘井 置產","雞","辛卯","",1],[10,"十","十二","祭祀 理髮 針灸 解除 進人口 整手足甲","嫁娶 動土 造船 開池 掘井 出行 修造 入宅 上樑 移徙 安葬 破土 作灶 開市","狗","壬辰","",0],[10,"十","十三","破屋 壞垣 求醫 治病 餘事勿取","嫁娶 安葬","豬","癸巳","",0],[10,"十","十四","納采 訂盟 嫁娶 祭祀 祈福 雕刻 移徙 開市 入宅 出行 動土 會親友 入學 修造 起基 安門 安床 造廟 解除 納財 開池 造畜稠 牧養","上樑 開倉 出貨財 蓋屋 造船","鼠","甲午","",1],[10,"十","十五","祭祀 祈福 求嗣 開光 解除 伐木 拆卸 修造 栽種 納畜 安葬 修墳 立碑","嫁娶 進人口 入宅 移徙 出火 出行","牛","乙未","",0],[10,"十","十六","沐浴 掃舍 捕捉 畋獵 解除 塞穴 餘事勿取","嫁娶 入宅 開市 安床 破土 修墳","虎","丙申","",0],[10,"十","十七","嫁娶 冠笄 祭祀 祈福 求嗣 齋醮 開光 出行 解除 動土 開市 交易 立券 掛匾 拆卸 破土","伐木 上樑 修造 入殮 理髮 會親友 入宅 安門 安葬 作灶","兔","丁酉","",1],[10,"十","十八","合帳 裁衣 嫁娶 安床 入殮 移柩 破土 造畜稠","置產 造船 開光 掘井 作灶","龍","戊戌","",1],[10,"十","十九","解除 修飾垣牆 冠笄 出行 餘事勿取","開市 動土 破土 嫁娶 安葬","蛇","己亥","",0],[10,"十","二十","納采 訂盟 嫁娶 祭祀 祈福 求嗣 開光 出行 解除 進人口 開市 立券 掛匾 入宅 移徙 安門 栽種 動土 求醫 治病 會親友 起基 修造 蓋屋 安葬","作灶 經絡 安床","馬","庚子","",1],[10,"十","廿一","祭祀 塑繪 理髮 會親友 牧養 開池 造畜稠 畋獵 結網","祈福 謝土 安葬 上樑 作灶 開市 嫁娶 出行 入宅 動土","羊","辛丑","",0],[10,"十","廿二","出行 納財 開市 交易 立券 動土 移徙 入宅 裁衣 會親友 拆卸 進人口 安香 經絡 出貨財 修飾垣牆 平治道塗","造廟 謝土 作灶 作梁 伐木 安葬 行喪 修墳 探病","猴","壬寅","",0],[10,"十","廿三","嫁娶 納采 訂盟 祭祀 齋醮 開光 安香 出火 出行 拆卸 動土 祈福 進人口 納財 交易 立券 移徙 安床 修造 安葬 除服 成服","置產 掘井 詞訟 栽種","雞","癸卯","",1],[10,"十","廿四","嫁娶 納采 訂盟 祭祀 開光 出行 解除 伐木 出火 入宅 移徙 拆卸 修造 栽種 安葬 入殮","破土 動土 安門 作灶 開市 交易","狗","甲辰","",1],[10,"十","廿五","祭祀 解除 破屋 壞垣 求醫 治病 餘事勿取","嫁娶 安葬","豬","乙巳","小雪",0],[10,"十","廿六","祭祀 掃舍 破土 安葬 除服 成服 啟鑽 移柩 入殮 立碑 餘事勿取","嫁娶 入宅 修造 動土","鼠","丙午","",0],[10,"十","廿七","訂盟 納采 會親友 祭祀 祈福 修造 動土 安機械 破土 安葬","嫁娶 移徙 出火 開市 入宅","牛","丁未","",0],[10,"十","廿八","祭祀 沐浴 捕捉 畋獵 結網 掃舍","嫁娶 納采 訂盟 安床 動土 破土 安葬","虎","戊申","",0],[10,"十","廿九","開市 納財 出行 祭祀 祈福 求嗣 齋醮 問名 入學 起基 定磉 置產 開渠 掘井 拆卸 栽種 納畜 牧養 動土 破土 啟鑽","移徙 入宅 出火 入殮 安葬","兔","己酉","",0],[10,"十","三十","祭祀 理髮 置產 塞穴 除服 成服 移柩 入殮 破土 安葬","嫁娶 入宅 安床 掘井 開光","龍","庚戌","",0],[11,"冬","初一","祭祀 沐浴 出行 餘事勿取","開市 動土 破土 行喪 安葬","蛇","辛亥","",0],[11,"冬","初二","嫁娶 造車器 出行 會親友 移徙 入宅 修造 動土 雕刻 開光 安香 出火 理髮 蓋屋 合脊 起基 歸岫 安門 拆卸 掃舍 栽種 造畜稠","開市 納采 造廟 安床 開渠 安葬","馬","壬子","",1],[11,"冬","初三","塑繪 會親友 安機械 塞穴 結網 裁衣 經絡","嫁娶 開市 祈福 齋醮 安葬","羊","癸丑","",0],[11,"冬","初四","納采 移徙 納財 開市 交易 立券 入宅 修造 動土 豎柱 起基 定磉 造廟 安香 出火 修飾垣牆 平治道塗 會親友 出行 開池 開廁","開倉 蓋屋 造橋 祭祀","猴","甲寅","",0],[11,"冬","初五","訂盟 納采 納財 開市 立券 祭祀 祈福 移徙 入宅 出行 蓋屋 起基 修造 動土 豎柱 上樑 安門 安香 出火 教牛馬 會親友 破土","嫁娶 安葬 掘井 置產 造船","雞","乙卯","",0],[11,"冬","初六","嫁娶 訂盟 納采 祭祀 祈福 塑繪 開光 移徙 安床 伐木 作梁 捕捉 畋獵 結網 求醫 治病 解除 安葬 除服 成服 移柩 入殮 立碑 謝土","開市 造廟 動土 破土","狗","丙辰","",1],[11,"冬","初七","破屋 壞垣 祭祀 餘事勿取","嫁娶 安葬","豬","丁巳","",0],[11,"冬","初八","嫁娶 納采 訂盟 祭祀 冠笄 裁衣 伐木 作梁 架馬 定磉 開柱眼 作灶 移徙 安床 畋獵 結網 開池 開廁 除服 成服 啟鑽 入殮 移柩 安葬","蓋屋 造船 動土 破土","鼠","戊午","",1],[11,"冬","初九","納采 訂盟 祭祀 祈福 求嗣 齋醮 開光 會親友 解除 入學 納財 交易 立券 經絡 起基 動土 定磉 開池 栽種 納畜 牧養 破土 入殮 立碑 安葬","嫁娶 開市 入宅 出火 移徙","牛","己未","",0],[11,"冬","初十","捕捉 畋獵 會親友 解除 入殮 除服 成服 移柩 餘事勿取","安床 安門 破土 修墳 安葬","虎","庚申","大雪",0],[11,"冬","十一","祭祀 開光 理髮 整手足甲 安床 作灶 掃舍 教牛馬","伐木 納畜 破土 安葬 開生墳 嫁娶 開市 動土 交易 作梁","兔","辛酉","",0],[11,"冬","十二","祭祀 祈福 求嗣 開光 拆卸 修造 動土 上樑 安床 置產 栽種 破土","嫁娶 進人口 安葬 出行 赴任 入宅 移徙 入殮 開渠","龍","壬戌","",0],[11,"冬","十三","沐浴 冠笄 補垣 塞穴 裁衣 修造 作梁 開柱眼 安碓磑 築堤 開廁 斷蟻","移徙 入宅 嫁娶 祈福 開光 掘井","蛇","癸亥","",0],[11,"冬","十四","交易 進人口 祭祀 沐浴 捕捉 入殮 除服 成服 安葬 謝土 啟鑽 修墳","齋醮 入宅 修造 動土 破土","馬","甲子","",0],[11,"冬","十五","嫁娶 納采 訂盟 造車器 祭祀 祈福 造廟 安香 出火 出行 歸寧 入學 入宅 交易 立券 求醫 治病 修造 動土 豎柱 上樑 蓋屋 起基 安門","齋醮 伐木 作梁 安葬 行喪","羊","乙丑","",1],[11,"冬","十六","納采 訂盟 開市 交易 立券 出行 會親友 安機械 豎柱 上樑 平治道塗 伐木 拆卸 蓋屋 起基 安床 安門 解除 安葬 啟鑽 除服 成服 修墳 立碑 移柩 入殮","嫁娶 動土 破土 祈福 出火 入宅","猴","丙寅","",0],[11,"冬","十七","祭祀 平治道塗 除服 成服 安葬 餘事勿取","嫁娶 入宅 納采 訂盟 掘井","雞","丁卯","",0],[11,"冬","十八","納采 訂盟 祭祀 祈福 開光 安香 出火 出行 會親友 安機械 修造 動土 豎柱 上樑 蓋屋 起基 定磉 安床 安門 拆卸 移徙 造橋 造船 安葬 破土 入殮","開市 造廟 置產 掘井","狗","戊辰","",0],[11,"冬","十九","嫁娶 冠笄 祭祀 祈福 求嗣 齋醮 進人口 會親友 伐木 作梁 開柱眼 安床 掘井 捕捉 畋獵","開生墳 破土 行喪 安葬","豬","己巳","",1],[11,"冬","二十","破屋 壞垣 治病 餘事勿取","移徙 入宅","鼠","庚午","",0],[11,"冬","廿一","安床 架馬 祭祀 塑繪 開光 出行 理髮 伐木 作梁 開柱眼 開廁 畋獵 破土 入殮 除服 成服 移柩 啟鑽 修墳 立碑","作灶 安門 造橋 開市 安葬","牛","辛未","",0],[11,"冬","廿二","嫁娶 祭祀 祈福 求嗣 開光 出行 解除 入宅 移徙 納畜 入殮 破土 修墳 立碑","伐木 作梁 動土 安床 栽種 造橋","虎","壬申","",1],[11,"冬","廿三","祭祀 沐浴 理髮 納財 進人口 栽種 掃舍 捕捉 畋獵 結網","會親友 安葬 入宅 移徙 安床 開市 行喪 出火 作灶 安門","兔","癸酉","",0],[11,"冬","廿四","納采 訂盟 祭祀 祈福 求嗣 塑繪 解除 拆卸 修造 動土 豎柱 上樑 安門 置產 開池 掘井 納畜 安床 栽種 造畜稠 破土 移柩 立碑","嫁娶 開市 出火 進人口 入殮 赴任 入宅 移徙 出行 安葬","龍","甲戌","",0],[11,"冬","廿五","入宅 移徙 出行 進人口 修造 動土 起基 上樑 安門 造倉 補垣 塞穴 造畜稠","嫁娶 開市 安床 栽種 安葬 祈福 開光 掘井 安葬","蛇","乙亥","冬至",0],[11,"冬","廿六","造畜稠 教牛馬","入宅 移徙 分居 作灶 出火 安香 動土 嫁娶 掘井 掃舍 造橋","馬","丙子","",0],[11,"冬","廿七","訂盟 納采 造車器 祭祀 祈福 出行 安香 修造 動土 上樑 開市 交易 立券 移徙 入宅 會親友 安機械 栽種 納畜 蓋屋 起基 安床 造畜稠","破土 安葬 行喪 開生墳","羊","丁丑","",0],[11,"冬","廿八","訂盟 納采 會親友 安機械 開光 修造 動土 豎柱 上樑 蓋屋 起基 造橋 栽種 納畜 造畜稠 移柩 入殮 啟鑽 修墳 立碑 安葬","祈福 出火 嫁娶 入宅 開市 破土","猴","戊寅","",0],[11,"冬","廿九","祭祀 平治道塗 修墳 除服 成服 餘事勿取","移徙 入宅 嫁娶 掘井 安葬","雞","己卯","",0],[11,"冬","三十","嫁娶 冠笄 祭祀 祈福 求嗣 雕刻 開光 安香 出行 入學 修造 動土 豎柱 上樑 蓋屋 起基 安門 出火 移徙 入宅 掘井 造畜稠 安葬 破土 除服 成服","開市 納采 訂盟 作灶 造廟 造船 經絡","狗","庚辰","",1],[12,"臘","初一","嫁娶 訂盟 納采 祭祀 祈福 求嗣 齋醮 安香 出火 修造 起基 蓋屋 合脊 安門 安碓磑 動土 上樑 移徙 入宅","出行 掘井 破土 行喪 安葬","豬","辛巳","",1],[12,"臘","初二","祭祀 沐浴 破屋 壞垣 餘事勿取","嫁娶 移徙 入宅 探病 出行 蓋屋","鼠","壬午","",0],[12,"臘","初三","冠笄 納財 掘井 開池 出火 安床 交易 立券 畋獵 結網 理髮 放水","安門 動土 破土 行喪 安葬 成服","牛","癸未","",0],[12,"臘","初四","納采 訂盟 移徙 入宅 出行 安機械 會親友 祭祀 祈福 齋醮 開光 安香 出火 解除 求醫 針灸 治病 蓋屋 起基 修造 安門 造船 納畜 牧養 移柩 入殮 啟鑽 謝土 修墳 立碑","嫁娶 動土 安床 造橋 掘井","虎","甲申","",0]];
+const ZODIAC = ["鼠","牛","虎","兔","龍","蛇","馬","羊","猴","雞","狗","豬"];
+const WD = "日一二三四五六";
+let selDay = null;
+const pad = n => String(n).padStart(2,"0");
+const dDate = i => new Date(CAL_YEAR, 0, 1+i);
+const dIso = i => { const t = dDate(i); return `${CAL_YEAR}-${pad(t.getMonth()+1)}-${pad(t.getDate())}`; };
+const isoIdx = iso => { const [y,m,d] = iso.split("-").map(Number); return y===CAL_YEAR ? Math.round((new Date(y,m-1,d) - new Date(y,0,1))/86400000) : -1; };
+function dayInfo(i){ const c = CAL[i]; return {lm:c[0], lmName:c[1], ld:c[2], yi:c[3], ji:c[4], ch:c[5], gz:c[6], jq:c[7], good:!!c[8]}; }
+function dayKind(i){
+  const c = dayInfo(i), m = state.meta;
+  if (c.lm===7) return "ghost";
+  if (!c.good) return "";
+  if (c.ch && (c.ch===m.zA || c.ch===m.zB)) return "clash";
+  return "good";
+}
+function dayPanel(i){
+  const c = dayInfo(i), iso = dIso(i), t = dDate(i), m = state.meta, k = dayKind(i);
+  let st, cls;
+  if (k==="ghost"){ st = "農曆七月（鬼月），多數家庭會避開婚嫁"; cls = "no"; }
+  else if (k==="clash"){ st = `黃曆宜嫁娶，但此日沖${c.ch}，與${c.ch===m.zA?"新郎":"新娘"}生肖相沖`; cls = "warn"; }
+  else if (k==="good"){ st = "黃曆宜嫁娶"; cls = "ok"; }
+  else { st = "此日黃曆未列宜嫁娶"; cls = "no"; }
+  const inShort = state.dateShort.includes(iso);
+  return `<div class="dpanel"><h3>${t.getMonth()+1} 月 ${t.getDate()} 日（週${WD[t.getDay()]}）</h3>
+    <p class="dmeta">農曆${c.lmName}月${c.ld}　${c.gz}日　沖${c.ch}${c.jq?"　"+c.jq:""}</p>
+    <p class="dstatus ${cls}">${st}</p>
+    <p><b class="k">宜</b>${esc(c.yi)}</p><p><b class="k">忌</b>${esc(c.ji)}</p>
+    <div class="dact"><button class="btn${inShort?" ghost":""}" data-act="toggleShort" data-d="${iso}">${inShort?"移出候選":"加入候選"}</button>
+    <button class="btn ghost" data-act="setWed" data-d="${iso}">${m.date===iso?"已設為婚期 ✓":"設為婚期"}</button></div></div>`;
+}
+function renderDate(){
+  const m = state.meta, short = state.dateShort.slice().sort();
+  const zsel = (k,l) => `<label>${l} <select data-z="${k}"><option value="">不指定</option>${ZODIAC.map(z=>`<option${m[k]===z?" selected":""}>${z}</option>`).join("")}</select></label>`;
+  let total = 0, wk = 0;
+  CAL.forEach((_,i)=>{ if (dayKind(i)==="good"){ total++; const g = dDate(i).getDay(); if (g===0||g===6) wk++; } });
+  let h = `${headHTML(TABS.find(t=>t.id==="date"))}
+  <p class="intro">綠色是 2027 年依傳統黃曆（農民曆）「宜嫁娶」的日子，已排除農曆七月。點任一天可看宜忌、沖煞，並加入候選或設為婚期。輸入你們的生肖，與生肖相沖的日子會改標橘色。不同版本的農民曆略有差異，正式決定前建議請長輩或命理師依兩人的生辰八字再確認。</p>
+  <div class="cal-tools">${zsel("zA","新郎生肖")}${zsel("zB","新娘生肖")}
+    <label><input type="checkbox" data-act="wkOnly"${m.wkOnly?" checked":""}> 只看週末</label></div>
+  <div class="legend"><span><i style="background:var(--good-bg)"></i>宜嫁娶（共 ${total} 天，週末 ${wk} 天）</span>
+    <span><i style="background:var(--warn-bg)"></i>宜嫁娶但沖生肖</span>
+    <span><i style="background:var(--surface);opacity:.4"></i>農曆七月</span>
+    <span><i style="background:var(--surface);box-shadow:inset 0 0 0 2px var(--red)"></i>已設婚期</span>
+    <span><span style="color:var(--red)">★</span> 候選日期</span></div>`;
+  if (short.length) h += `<div class="chips"><span>候選日期：</span>${short.map(d=>{ const i = isoIdx(d); const t = i>=0 ? dDate(i) : null;
+    return `<button class="chip" data-act="goDay" data-d="${d}">${t ? `${t.getMonth()+1}/${t.getDate()}（${WD[t.getDay()]}）` : esc(d)}${d===m.date?" ✓":""}</button>`; }).join("")}</div>`;
+  h += `<div class="months">`;
+  let i = 0;
+  for (let mo=0; mo<12; mo++){
+    const first = new Date(CAL_YEAR, mo, 1), n = new Date(CAL_YEAR, mo+1, 0).getDate();
+    let goodN = 0, panel = "";
+    let g = WD.split("").map(w=>`<div class="wd">${w}</div>`).join("") + "<div></div>".repeat(first.getDay());
+    for (let d=1; d<=n; d++, i++){
+      const c = dayInfo(i), k = dayKind(i), iso = dIso(i), dow = (first.getDay()+d-1)%7;
+      const weekend = dow===0 || dow===6;
+      let cls = "day";
+      if (k==="good"){ cls += " good"; if (m.wkOnly && !weekend) cls += " dim"; else goodN++; }
+      else if (k==="clash") cls += " clash" + (m.wkOnly && !weekend ? " dim" : "");
+      else if (k==="ghost") cls += " ghost";
+      else if (m.wkOnly && !weekend) cls += " dim";
+      if (iso===m.date) cls += " wed";
+      if (selDay===i){ cls += " sel"; panel = dayPanel(i); }
+      const lab = c.jq || (c.ld==="初一" ? c.lmName+"月" : c.ld);
+      g += `<button class="${cls}" data-act="pickDay" data-i="${i}" aria-label="${mo+1}月${d}日，農曆${c.lmName}月${c.ld}${k==="good"?"，宜嫁娶":""}">${state.dateShort.includes(iso)?'<span class="star">★</span>':""}<b>${d}</b><small>${esc(lab)}</small></button>`;
+    }
+    h += `<div class="month"><h3>${mo+1} 月<span>${goodN} 個好日子</span></h3><div class="mgrid">${g}</div>${panel}</div>`;
+  }
+  return h + `</div>`;
+}
+
+const V_TYPES = ["飯店宴會廳","婚宴會館","餐廳","戶外／莊園","其他"];
+const V_STATUS = ["想去看","已預約參觀","已參觀","考慮中","已淘汰"];
+const V_FEAT = [["bride","新娘休息室"],["av","投影音響設備"],["cart","可放小餐車"],["byo","可自帶酒水"],["access","無障礙／電梯"],["park","有停車場"],["deco","可外部佈置"]];
+function findVenue(el){ const c = el.closest("[data-venue]"); return c ? state.venues.find(v=>v.id===c.dataset.venue) : null; }
+function guestTables(){ const inv = state.rows.guests.filter(x=>!declined(x)).reduce((a,x)=>a+(num(x.n)||1),0); return Math.ceil(inv/(state.seating.size||10)); }
+function venueEst(v){ const t = Math.max(num(state.meta.tables)||guestTables(), num(v.minT)), p = num(v.price); if (!p || !t) return null; return {t, total: p*t*(1+num(v.svc)/100)}; }
+function venueEstText(v){ const e = venueEst(v); return e ? `以 ${e.t} 桌估算：約 ${money(e.total)}${num(v.svc)?`（含 ${num(v.svc)}% 服務費）`:""}` : "填入每桌價格與桌數即可估算總價"; }
+function venueSummaryInner(){
+  if (!state.venues.length) return "";
+  let h = `<h2 class="section">場地比較</h2><div class="wrap" style="margin-bottom:26px"><table class="vsum"><thead><tr><th>場地</th><th>類型</th><th class="r">每桌價格</th><th class="r">估計總價</th><th class="r">最多桌數</th><th>評分</th><th>狀態</th></tr></thead><tbody>`;
+  for (const v of state.venues){
+    const e = venueEst(v), ch = state.venueChosen===v.id;
+    h += `<tr${ch?' class="picked"':""}><td>${safeUrl(v.url)?`<a href="${esc(safeUrl(v.url))}" target="_blank" rel="noopener noreferrer">${esc(v.name||"未命名場地")}</a>`:esc(v.name||"未命名場地")}${ch?" ✓":""}</td><td>${esc(v.type)}</td><td class="r">${num(v.price)?money(num(v.price)):"—"}</td><td class="r">${e?money(e.total):"—"}</td><td class="r">${esc(v.maxT||"—")}</td><td style="color:var(--gold-ink)">${"★".repeat(v.rating||0)||"—"}</td><td>${esc(v.status)}</td></tr>`;
+  }
+  return h + `</tbody></table></div>`;
+}
+function safeUrl(u){
+  u = String(u||"").trim();
+  if (!u) return "";
+  if (/^https:\/\//i.test(u)) return u;
+  if (!/^[a-z][a-z0-9+.-]*:/i.test(u)) return "https://" + u;
+  return "";
+}
+function refreshVenues(){
+  state.venues.forEach(v => {
+    const el = document.querySelector(`[data-venue="${v.id}"] .vest`); if (el) el.textContent = venueEstText(v);
+    const a = document.querySelector(`[data-venue="${v.id}"] .vopen`);
+    if (a){ const u = safeUrl(v.url); if (u){ a.href = u; a.hidden = false; } else { a.removeAttribute("href"); a.hidden = true; } }
+  });
+  const s = document.getElementById("venueSummary"); if (s) s.innerHTML = venueSummaryInner();
+}
+function renderVenue(){
+  const m = state.meta, gt = guestTables();
+  const short = state.dateShort.slice().sort().map(d=>{ const i = isoIdx(d); return i>=0 ? `${dDate(i).getMonth()+1}/${dDate(i).getDate()}` : d; });
+  let h = `${headHTML(TABS.find(t=>t.id==="venue"))}
+  <p class="intro">把想看的場地都記下來，參觀後填上價格、評分與優缺點。上方比較表會自動更新，決定後按「選定這個場地」，總覽也會同步。</p>
+  <div class="cal-tools vtools"><label>預計桌數 <input type="number" min="0" data-act="vtables" value="${esc(m.tables||"")}" placeholder="${gt||""}"></label>
+    <span class="empty">${gt?`依賓客名單約需 ${gt} 桌，留空就用這個數字估算`:"可自行輸入，或先到「賓客禮金」建立名單"}</span></div>
+  ${short.length?`<p class="empty" style="margin:-4px 0 18px">詣問檔期時記得問你的候選日期：${esc(short.join("、"))}</p>`:""}
+  <div id="venueSummary">${venueSummaryInner()}</div>`;
+  if (!state.venues.length) h += `<p class="empty" style="margin-bottom:12px">還沒有加入任何場地，按下方按鈕新增第一家。</p>`;
+  const f = (v,k,l,type,ph) => `<label>${l}<input ${type||'type="text"'} data-vf="${k}" value="${esc(v[k]||"")}" placeholder="${esc(ph||"")}"></label>`;
+  const money_ = 'type="number" inputmode="numeric" min="0"';
+  for (const v of state.venues){
+    const ch = state.venueChosen===v.id;
+    h += `<section class="ccard vcard${ch?" decided":""}${v.status==="已淘汰"?" out":""}" data-venue="${v.id}">
+      <div class="chead"><input class="ctype" data-vf="name" value="${esc(v.name)}" placeholder="場地名稱" aria-label="場地名稱">
+        <span class="vstars" aria-label="評分">${[1,2,3,4,5].map(r=>`<button class="${(v.rating||0)>=r?"on":""}" data-act="vrate" data-r="${r}" aria-label="${r} 顆星">★</button>`).join("")}</span>
+        <select data-vf="status" aria-label="狀態">${V_STATUS.map(o=>`<option${o===v.status?" selected":""}>${o}</option>`).join("")}</select>
+        <button class="del" data-act="delVenue" aria-label="刪除此場地" title="刪除">×</button></div>
+      <div class="vgrid">
+        ${f(v,"area","地區／地址","","例如：台北市信義區")}
+        <label>類型<select data-vf="type">${V_TYPES.map(o=>`<option${o===v.type?" selected":""}>${o}</option>`).join("")}</select></label>
+        ${f(v,"price","每桌價格 NT$",money_)}
+        ${f(v,"svc","服務費 %",money_)}
+        ${f(v,"minT","最低桌數",money_)}
+        ${f(v,"maxT","最多桌數",money_)}
+        ${f(v,"deposit","訂金 NT$",money_)}
+        ${f(v,"dates","可預訂的日期","","例如：3/13 午宴、10/9")}
+        ${f(v,"visit","參觀日期",'type="date"')}
+        ${f(v,"contact","聯絡人／電話")}
+        ${f(v,"transit","交通（捷運、停車）")}
+      </div>
+      <div class="vfeat">${V_FEAT.map(([k,l])=>`<label><input type="checkbox" data-vfeat="${k}"${v.feat&&v.feat[k]?" checked":""}>${l}</label>`).join("")}</div>
+      <div class="vlink"><label>網址（官網、IG、FB 或 Google 地圖）<input type="url" inputmode="url" data-vf="url" value="${esc(v.url||"")}" placeholder="https://"></label>
+        <a class="vopen" ${safeUrl(v.url)?`href="${esc(safeUrl(v.url))}"`:"hidden"} target="_blank" rel="noopener noreferrer">開啟網頁 ↗</a></div>
+      <div class="vwide">${f(v,"pros","優點","","喜歡的地方")}${f(v,"cons","缺點","","擔心的地方")}</div>
+      <div class="vfoot"><span class="vest">${esc(venueEstText(v))}</span>
+        <button class="btn${ch?" ghost":""}" data-act="pickVenue">${ch?"已選定 ✓（點此取消）":"選定這個場地"}</button></div>
+    </section>`;
+  }
+  h += `<button class="add" data-act="addVenue">＋ 新增場地</button>
+  <div style="height:34px"></div>
+  <h2 class="section">看場地要問的問題</h2>${renderList("venue")}`;
+  return h;
+}
+
+function setLink(a, raw){ if (!a) return; const u = safeUrl(raw); if (u){ a.href = u; a.hidden = false; } else { a.removeAttribute("href"); a.hidden = true; } }
+const linkHTML = (raw, label) => { const u = safeUrl(raw); return `<a class="vopen" ${u?`href="${esc(u)}"`:"hidden"} target="_blank" rel="noopener noreferrer">${label}</a>`; };
+function floristTotal(){
+  const c = state.florists.find(f=>f.id===state.floristChosen);
+  if (!c) return state.florists.length ? `比較中，共 ${state.florists.length} 家` : "還沒有加入廠商";
+  return `已選定：${c.brand||"未命名廠商"}${num(c.quote)?`，報價 ${money(num(c.quote))}`:""}`;
+}
+function renderFlowers(){
+  const st = state.fstyle;
+  const sf = (k,l,ph) => `<label>${l}<input data-fs="${k}" value="${esc(st[k]||"")}" placeholder="${esc(ph)}"></label>`;
+  let h = `${headHTML(TABS.find(t=>t.id==="flowers"))}
+  <p class="intro">先定下風格方向與靈感圖，再拿去跟花藝師討論。廠商報價可以並排比較，下方的佈置項目清單則幫你確認每個角落都有人負責。</p>
+  <h2 class="section">風格方向</h2>
+  <div class="ccard"><div class="vgrid">${sf("colors","主色調","例如：白綠、香檳粉")}${sf("flowers","喜歡的花材","例如：玫瑰、繡球、尤加利")}${sf("avoid","想避免的","例如：香味太濃的花")}
+    <label>花材種類<select data-fs="real">${["鮮花","人造花","乾燥花","混搭"].map(o=>`<option${o===st.real?" selected":""}>${o}</option>`).join("")}</select></label></div>
+    <p class="flabel">靈感圖片連結</p>
+    ${state.inspo.map(x=>`<div class="irow" data-inspo="${x.id}"><input type="url" inputmode="url" data-if="url" value="${esc(x.url||"")}" placeholder="Pinterest、IG 或圖片網址" aria-label="靈感連結"><input data-if="note" value="${esc(x.note||"")}" placeholder="喜歡的地方" aria-label="說明">${linkHTML(x.url,"開啟 ↗")}<button class="del" data-act="delInspo" aria-label="刪除連結" title="刪除">×</button></div>`).join("")}
+    <button class="add" data-act="addInspo" style="margin-top:2px">＋ 新增靈感連結</button></div>
+  <div style="height:18px"></div>
+  <h2 class="section">花藝師／佈置廠商</h2>
+  <div class="wrap"><table class="ctable"><thead><tr><th>選定</th><th>廠商</th><th style="text-align:right">報價 NT$</th><th>包含項目／風格</th><th>聯絡方式</th><th>網址</th><th>備註</th><th aria-label="刪除"></th></tr></thead><tbody>`;
+  if (!state.florists.length) h += `<tr><td colspan="8" class="empty" style="padding:14px">還沒有廠商，按下方「新增廠商」開始比較。</td></tr>`;
+  for (const f of state.florists){
+    const ch = f.id===state.floristChosen;
+    h += `<tr data-fl="${f.id}"${ch?' class="picked"':""}>
+      <td style="text-align:center"><input type="radio" name="pick-florist" data-act="pickFlorist" ${ch?"checked":""} aria-label="選定此廠商"></td>
+      <td style="min-width:130px"><input data-flf="brand" value="${esc(f.brand||"")}" placeholder="廠商名稱" aria-label="廠商"></td>
+      <td><input type="number" inputmode="numeric" min="0" data-flf="quote" value="${esc(f.quote||"")}" aria-label="報價"></td>
+      <td style="min-width:170px"><input data-flf="incl" value="${esc(f.incl||"")}" placeholder="例如：捧花＋桌花＋拱門" aria-label="包含項目"></td>
+      <td style="min-width:130px"><input data-flf="contact" value="${esc(f.contact||"")}" placeholder="電話或 LINE" aria-label="聯絡方式"></td>
+      <td style="min-width:170px"><div class="flcell"><input type="url" inputmode="url" data-flf="url" value="${esc(f.url||"")}" placeholder="https://" aria-label="網址">${linkHTML(f.url,"↗")}</div></td>
+      <td style="min-width:150px"><input data-flf="note" value="${esc(f.note||"")}" aria-label="備註"></td>
+      <td><button class="del" data-act="delFlorist" aria-label="刪除此廠商" title="刪除">×</button></td></tr>`;
+  }
+  h += `</tbody></table></div><button class="add" data-act="addFlorist">＋ 新增廠商</button>
+  <p class="fltotal"><span id="flTotal">${esc(floristTotal())}</span>${state.floristChosen?`<button class="linkbtn" data-act="unpickFlorist">取消選定</button>`:""}</p>
+  <div style="height:34px"></div>
+  <h2 class="section">佈置項目</h2>
+  <p class="intro" style="margin-bottom:14px">每個需要花或佈置的地方都列在這裡。賓客桌花的數量可參考座位安排的桌數（目前 ${state.seating.count} 桌）。不需要的項目可以刪除或標為「不需要」。</p>
+  ${renderTable("flowers")}
+  <div style="height:34px"></div>
+  <h2 class="section">確認事項</h2>${renderList("flowers")}`;
+  return h;
+}
+
+let invMsg = "";
+function invStatsInner(){
+  const R = state.rows.invites, sideOf = r => r.side||SIDE[0];
+  const sent = R.filter(r=>r.inv!=="不送"), cnt = m => R.filter(r=>r.inv===m).length;
+  const cakes = arr => arr.reduce((a,r)=>a+num(r.cake),0);
+  const both = cakes(R.filter(r=>sideOf(r)===SIDE[2]));
+  return `<div class="stat"><b>${sent.length} 份</b><span>喜帖：親送 ${cnt("親送")}、郵寄 ${cnt("郵寄")}、電子 ${cnt("電子喜帖")}</span></div>
+    <div class="stat"><b>${sent.filter(r=>r.invDone).length}／${sent.length}</b><span>喜帖已送出</span></div>
+    <div class="stat"><b>${cakes(R)} 盒</b><span>喜餅：男方 ${cakes(R.filter(r=>sideOf(r)===SIDE[0]))}、女方 ${cakes(R.filter(r=>sideOf(r)===SIDE[1]))}${both?`、共同 ${both}`:""}</span></div>
+    <div class="stat"><b>${cakes(R.filter(r=>r.cakeDone))}／${cakes(R)} 盒</b><span>喜餅已送出</span></div>`;
+}
+function refreshInv(){ const s = document.getElementById("invStats"); if (s) s.innerHTML = invStatsInner(); }
+function renderInvites(){
+  const msg = invMsg; invMsg = "";
+  const hasBoth = state.rows.invites.some(r=>r.side===SIDE[2]);
+  let h = `${headHTML(TABS.find(t=>t.id==="invites"))}
+  <p class="intro">喜餅通常送給親戚、長輩與好友，多半以「家庭」為單位計算；不一定每位收到喜餅的人都會出席。上方會自動算出喜餅總盒數，訂購時建議多抓 5–10% 備用。長輩的喜帖通常親自送達，同事、朋友則常用電子喜帖。</p>
+  <section class="stats" id="invStats">${invStatsInner()}</section>
+  <div class="cal-tools"><button class="btn ghost" data-act="importInv">從賓客名單匯入</button>
+    <span class="empty">${msg ? esc(msg) : "把「賓客禮金」裡還不在這份名單的人加進來"}</span></div>
+  <h2 class="section">新郎（男方）</h2>${renderTable("invites",{side:SIDE[0]})}
+  <div style="height:30px"></div>
+  <h2 class="section">新娘（女方）</h2>${renderTable("invites",{side:SIDE[1]})}`;
+  if (hasBoth) h += `<div style="height:30px"></div><h2 class="section">共同</h2>${renderTable("invites",{side:SIDE[2]})}`;
+  return h;
+}
+
+const CART_IDEAS = ["爆米花","棉花糖","雞蛋糕","冰淇淋／霜淇淋","咖啡","手搖飲","豆花","可麗餅","吉拿棒","調酒"];
+function findCart(el){ const card = el.closest("[data-cart]"); return card ? state.carts.find(c=>c.id===card.dataset.cart) : null; }
+function findOpt(el, c){ const tr = el.closest("[data-opt]"); return (tr && c) ? c.opts.find(o=>o.id===tr.dataset.opt) : null; }
+function cartTag(c){
+  const o = c.opts.find(o=>o.id===c.chosen);
+  return o ? `已選定：${o.brand||"未命名品牌"}` : (c.opts.length ? `比較中，共 ${c.opts.length} 家` : "尚未加入品牌");
+}
+function cartTotal(){
+  let n = 0, sum = 0;
+  state.carts.forEach(c => { const o = c.opts.find(o=>o.id===c.chosen); if (o){ n++; sum += num(o.quote); } });
+  return `已選定 ${n}／${state.carts.length} 種，選定品牌報價合計 ${money(sum)}`;
+}
+function refreshCart(c){
+  const tag = document.querySelector(`[data-cart="${c.id}"] .ctag`); if (tag) tag.textContent = cartTag(c);
+  const t = document.getElementById("cartTotal"); if (t) t.textContent = cartTotal();
+}
+function renderCart(){
+  const C = state.carts, have = new Set(C.map(c=>c.type));
+  const ideas = CART_IDEAS.filter(x=>!have.has(x));
+  let h = `${headHTML(TABS.find(t=>t.id==="cart"))}
+  <p class="intro">小餐車是近年台灣婚宴很受歡迎的亮點，賓客可在迎賓或送客時取用。先加入想要的餐車種類，再把還在考慮的品牌一一記在底下，決定好後點選「選定」即可。</p>
+  <h2 class="section">我想要的餐車</h2>`;
+  if (ideas.length) h += `<div class="chips"><span>快速加入：</span>${ideas.map(x=>`<button class="chip" data-act="quickCart" data-v="${esc(x)}">＋ ${esc(x)}</button>`).join("")}</div>`;
+  if (!C.length) h += `<p class="empty" style="margin-bottom:14px">還沒有加入任何餐車。點上方的種類，或按下方按鈕自訂。</p>`;
+  for (const c of C){
+    const picked = c.opts.some(o=>o.id===c.chosen);
+    h += `<section class="ccard${picked?" decided":""}" data-cart="${c.id}">
+      <div class="chead"><input class="ctype" data-cf="type" value="${esc(c.type)}" placeholder="餐車種類，例如：爆米花" aria-label="餐車種類">
+      <span class="ctag">${esc(cartTag(c))}</span>
+      ${picked?`<button class="linkbtn" data-act="unpick">取消選定</button>`:""}
+      <button class="del" data-act="delCart" aria-label="刪除此餐車種類" title="刪除此種類">×</button></div>
+      <div class="wrap"><table class="ctable"><thead><tr><th>選定</th><th>品牌／廠商</th><th style="text-align:right">報價 NT$</th><th style="text-align:right">份數</th><th>聯絡方式／網址</th><th>優缺點／備註</th><th aria-label="刪除"></th></tr></thead><tbody>`;
+    if (!c.opts.length) h += `<tr><td colspan="7" class="empty" style="padding:14px">還沒有品牌選項，按下方「新增品牌選項」開始比較。</td></tr>`;
+    for (const o of c.opts){
+      h += `<tr data-opt="${o.id}"${o.id===c.chosen?' class="picked"':""}>
+        <td style="text-align:center"><input type="radio" name="pick-${c.id}" data-act="pickOpt" ${o.id===c.chosen?"checked":""} aria-label="選定此品牌"></td>
+        <td style="min-width:140px"><input data-of="brand" value="${esc(o.brand)}" placeholder="品牌名稱" aria-label="品牌"></td>
+        <td><input type="number" inputmode="numeric" min="0" data-of="quote" value="${esc(o.quote)}" aria-label="報價"></td>
+        <td><input type="number" inputmode="numeric" min="0" data-of="serv" value="${esc(o.serv)}" aria-label="份數"></td>
+        <td style="min-width:150px"><input data-of="contact" value="${esc(o.contact)}" placeholder="電話、IG 或網址" aria-label="聯絡方式"></td>
+        <td style="min-width:180px"><input data-of="note" value="${esc(o.note)}" aria-label="備註"></td>
+        <td><button class="del" data-act="delOpt" aria-label="刪除此品牌" title="刪除">×</button></td></tr>`;
+    }
+    h += `</tbody></table></div><button class="add" data-act="addOpt">＋ 新增品牌選項</button></section>`;
+  }
+  h += `<button class="add" data-act="addCart">＋ 自訂餐車種類</button>
+  <p class="ctotal" id="cartTotal">${esc(cartTotal())}</p>
+  <div style="height:34px"></div>
+  <h2 class="section">細節確認清單</h2>${renderList("cart")}`;
+  return h;
+}
+
+function renderSeating(){
+  const S = state.seating, size = S.size||10;
+  const guests = state.rows.guests.filter(x=>!declined(x));
+  const opts = sel => `<option value="">—</option>` + Array.from({length:S.count},(_,i)=>`<option value="${i+1}"${String(sel)===String(i+1)?" selected":""}>第 ${i+1} 桌</option>`).join("");
+  const seatedOk = x => x.table && num(x.table)<=S.count;
+  const badge = x => { const s = x.side||SIDE[0]; return s===SIDE[0] ? '<i class="sb g">男</i>' : s===SIDE[1] ? '<i class="sb">女</i>' : '<i class="sb b2">共</i>'; };
+  const li = (x, showSide) => `<li data-id="${x.id}"${seatedOk(x)?"":' class="un"'}>${showSide?badge(x):""}<span class="drag" data-drag="${x.id}" title="拖曳到座位：${esc(x.name)}">${esc(x.name||"未命名")}</span><em>${num(x.n)>1?"×"+num(x.n):""}${x.diet===DIET[1]?" 素":""}</em><select data-act="seat" aria-label="${esc(x.name)}的桌次">${opts(x.table)}</select><button class="del" data-act="delGuest" aria-label="刪除${esc(x.name)}" title="刪除賓客">×</button></li>`;
+  const seatsOf = arr => arr.reduce((a,x)=>a+(num(x.n)||1),0);
+  const sideBox = (side, title, cls) => {
+    const L = guests.filter(x=>(x.side||SIDE[0])===side);
+    return `<div class="sidebox ${cls}" data-side="${side}" data-unseat><h3>${title}<span>${L.length} 組，${seatsOf(L)} 位，已入座 ${seatsOf(L.filter(seatedOk))} 位</span></h3>
+      ${L.length?`<ul class="gl">${L.map(x=>li(x,false)).join("")}</ul>`:`<p class="empty">還沒有賓客，從下方新增。</p>`}
+      <div class="qadd"><input data-qa="name" placeholder="賓客姓名" aria-label="${title}賓客姓名"><input type="number" min="1" data-qa="n" value="1" aria-label="人數" title="人數"><button class="btn" data-act="qaGuest">新增</button></div></div>`;
+  };
+  let h = `${headHTML(TABS.find(t=>t.id==="seating"))}
+  <p class="intro">新郎、新娘兩邊的賓客分開列出，可以直接在這裡新增，也會同步到「賓客禮金」分頁。紅色名字表示還沒入座，把名字拖到圓桌的座位上即可（也可以用名字旁的選單挑桌；拖回名單就會取消入座）（不出席的賓客不會顯示）。台灣喜宴多為每桌 10–12 人的圓桌。主桌傳統上坐新人、雙方父母及媒人或貴賓；親戚桌靠近主桌，許多新人也會把男方、女方賓客分坐兩側。</p>
+  <div class="seat-controls">
+    <label>桌數 <input type="number" min="1" max="120" value="${S.count}" data-act="tcount"></label>
+    <label>每桌人數 <input type="number" min="1" max="20" value="${size}" data-act="tsize"></label>
+    <button class="btn" data-act="autofill">自動安排未入座賓客</button>
+    <button class="btn ghost" data-act="clearSeats">清除所有座位</button>
+  </div>`;
+  const hasBoth = guests.some(x=>x.side===SIDE[2]);
+  h += `<div class="seatwrap"><div class="sides">${sideBox(SIDE[0],"新郎（男方）賓客","groom")}${sideBox(SIDE[1],"新娘（女方）賓客","bride")}${hasBoth?sideBox(SIDE[2],"共同賓客","both"):""}</div>
+  <div class="floorcol">`;
+  const F = floorGeom(S);
+  h += `<div class="floorbar"><span class="fzctl">縮放 <button class="fzb" data-act="fz" data-z="-" aria-label="縮小">－</button><span id="fzv">100%</span><button class="fzb" data-act="fz" data-z="+" aria-label="放大">＋</button><button class="linkbtn" data-act="fz" data-z="fit">符合畫面</button></span>
+    <button class="btn ghost" data-act="resetLayout">重新排列桌子</button></div>
+  <p class="empty" style="margin:0 0 10px">拖曳桌子中間的圓盤可以移動桌子，舞台與入口也可以拖曳；把賓客拖到座位上就會入座。縮小畫面就有更大的場地可以用（電腦上也可以按住 Ctrl 或 ⌘ 再滾動滑鼠縮放）。</p>
+  <div class="floorwrap" id="floorwrap"><div class="floorsizer" id="floorsizer"><div class="floor" id="floor" data-w="${F.W}" data-h="${F.H}" data-bw="${F.BW}" style="width:${F.W}px;height:${F.H}px">`;
+  for (const key of ["stage","entry"]){
+    const p = posOf(key, S, F);
+    h += `<div class="fmark ${key}" data-tkey="${key}" data-tmove="${key}" style="left:${p.x}px;top:${p.y}px" title="拖曳以移動">${key==="stage"?"舞台":"入口"}</div>`;
+  }
+  for (let t=1; t<=S.count; t++){
+    const L = tableLayout(t, guests, size), p = posOf("t"+t, S, F);
+    const used = L.seats.filter(Boolean).length + L.over.reduce((a,x)=>a+(num(x.n)||1),0);
+    let seatsH = "";
+    for (let j=0; j<size; j++){
+      const a = j/size*2*Math.PI - Math.PI/2, px = (F.D/2 + F.R*Math.cos(a)).toFixed(1), py = (F.D/2 + F.R*Math.sin(a)).toFixed(1), s = L.seats[j];
+      if (s){
+        const g = s.g, sc = (g.side||SIDE[0])===SIDE[0] ? "g" : g.side===SIDE[1] ? "" : "b2";
+        seatsH += `<div class="seat on ${sc}${s.first?"":" comp"}" style="left:${px}px;top:${py}px" data-tdrop="${t}" data-seatidx="${j}" data-drag="${g.id}" data-first="${L.first[g.id]}" title="${esc(g.name||"未命名")}${s.first?"":"（同行）"}">${s.first?esc(shortName(g.name)):"＋"}</div>`;
+      } else {
+        seatsH += `<div class="seat" style="left:${px}px;top:${py}px" data-tdrop="${t}" data-seatidx="${j}" title="第 ${t} 桌第 ${j+1} 號座位"></div>`;
+      }
+    }
+    const over = L.over.length ? ` title="座位不足：${esc(L.over.map(g=>g.name||"未命名").join("、"))}"` : "";
+    h += `<div class="ft${L.over.length?" over":""}" data-tkey="t${t}" style="left:${p.x}px;top:${p.y}px;width:${F.D}px;height:${F.D}px;--s:${F.s}px"${over}>
+      <div class="rt" data-tdrop="${t}"><div class="rt-table" data-tmove="t${t}" title="拖曳以移動桌子"><b>${t}</b><small>${used}／${size}</small></div>${seatsH}</div>
+      <input class="tname ftname" data-act="tname" data-t="${t}" value="${esc(S.names[t]||"")}" placeholder="桌名" aria-label="第 ${t} 桌名稱"></div>`;
+  }
+  h += `</div></div></div>`;
+  return h + `</div></div>`;
+}
+
+function render(){
+  const cur = current(), t = TABS.find(x=>x.id===cur);
+  document.getElementById("tabs").innerHTML = TABS.map(x =>
+    `<a class="tab" href="#${x.id}"${x.id===cur?' aria-current="page"':""}><span class="zh">${x.zh}</span><span class="en">${esc(x.en)}</span></a>`).join("");
+  const m = state.meta, names = [m.a,m.b].filter(Boolean).join(" ＆ ");
+  document.getElementById("sideCouple").textContent = names || "我們的婚禮";
+  const dl = daysLeft();
+  document.getElementById("sideWhen").textContent = m.date ? (m.date + (dl>0 ? `，還有 ${dl} 天` : "")) : "請在總覽設定婚期";
+  let h;
+  if (cur==="overview") h = renderOverview();
+  else if (cur==="date") h = renderDate();
+  else if (cur==="invites") h = renderInvites();
+  else if (cur==="venue") h = renderVenue();
+  else if (cur==="flowers") h = renderFlowers();
+  else if (cur==="cart") h = renderCart();
+  else if (cur==="seating") h = renderSeating();
+  else if (t.list) h = headHTML(t) + `<p class="intro">${t.intro}</p>` + renderList(t.list);
+  else h = headHTML(t) + `<p class="intro">${t.intro}</p>` + renderTable(t.table);
+  document.getElementById("main").innerHTML = syncBarHTML() + h;
+  updateSums();
+  applyZoom();
+}
+
+const main = document.getElementById("main");
+function findItem(el){
+  const box = el.closest("[data-list]"), li = el.closest("[data-id]");
+  if (!box || !li) return null;
+  const L = state.lists[box.dataset.list];
+  return {L, i: L.find(x=>x.id===li.dataset.id), li};
+}
+function findRow(el){
+  const tb = el.closest("table[data-table]"), tr = el.closest("tr[data-id]");
+  if (!tb || !tr) return null;
+  const R = state.rows[tb.dataset.table];
+  return {R, r: R.find(x=>x.id===tr.dataset.id), key: tb.dataset.table};
+}
+function guestById(id){ return state.rows.guests.find(x=>x.id===id); }
+
+main.addEventListener("input", e => {
+  const el = e.target, act = el.dataset.act;
+  if (el.dataset.fs && el.tagName==="INPUT"){ state.fstyle[el.dataset.fs] = el.value; scheduleSave(); return; }
+  if (el.dataset.if){ const row = el.closest("[data-inspo]"), x = row && state.inspo.find(i=>i.id===row.dataset.inspo);
+    if (x){ x[el.dataset.if] = el.value; if (el.dataset.if==="url") setLink(row.querySelector(".vopen"), el.value); scheduleSave(); } return; }
+  if (el.dataset.flf){ const row = el.closest("[data-fl]"), f = row && state.florists.find(i=>i.id===row.dataset.fl);
+    if (f){ f[el.dataset.flf] = el.value; if (el.dataset.flf==="url") setLink(row.querySelector(".vopen"), el.value);
+      const t = document.getElementById("flTotal"); if (t) t.textContent = floristTotal(); scheduleSave(); } return; }
+  if (act==="vtables"){ state.meta.tables = el.value; refreshVenues(); scheduleSave(); return; }
+  if (el.dataset.vf && el.tagName==="INPUT"){ const v = findVenue(el); if (!v) return;
+    v[el.dataset.vf] = el.value;
+    if (el.dataset.vf==="name" && state.venueChosen===v.id) state.meta.venue = el.value;
+    refreshVenues(); scheduleSave(); return; }
+  if (el.dataset.cf || el.dataset.of){ const c = findCart(el); if (!c) return;
+    if (el.dataset.cf) c.type = el.value; else { const o = findOpt(el, c); if (o) o[el.dataset.of] = el.value; }
+    refreshCart(c); scheduleSave(); return; }
+  if (el.dataset.m){ state.meta[el.dataset.m] = el.value; if (el.dataset.m!=="date") { const m=state.meta; document.getElementById("sideCouple").textContent=[m.a,m.b].filter(Boolean).join(" ＆ ")||"我們的婚禮"; } scheduleSave(); return; }
+  if (act==="text"||act==="note"){ const f = findItem(el); if (f&&f.i){ f.i[act==="text"?"t":"n"] = el.value; scheduleSave(); } return; }
+  if (act==="tname"){ state.seating.names[el.dataset.t] = el.value; scheduleSave(); return; }
+  if (el.dataset.f && el.tagName==="INPUT" && el.type!=="checkbox"){ const f = findRow(el); if (f&&f.r){ f.r[el.dataset.f] = el.value; updateSums(); if (f.key==="invites") refreshInv(); scheduleSave(); } }
+});
+
+main.addEventListener("change", e => {
+  const el = e.target, act = el.dataset.act;
+  if (el.dataset.fs && el.tagName==="SELECT"){ state.fstyle[el.dataset.fs] = el.value; scheduleSave(); return; }
+  if (act==="pickFlorist"){ const row = el.closest("[data-fl]"); if (row){ state.floristChosen = row.dataset.fl; scheduleSave(); render(); } return; }
+  if (el.dataset.vf && el.tagName==="SELECT"){ const v = findVenue(el); if (v){ v[el.dataset.vf] = el.value; scheduleSave(); render(); } return; }
+  if (el.dataset.vfeat){ const v = findVenue(el); if (v){ v.feat = v.feat || {}; v.feat[el.dataset.vfeat] = el.checked; scheduleSave(); } return; }
+  if (el.dataset.z){ state.meta[el.dataset.z] = el.value; scheduleSave(); render(); return; }
+  if (act==="wkOnly"){ state.meta.wkOnly = el.checked; scheduleSave(); render(); return; }
+  if (act==="importData"){
+    const f = el.files && el.files[0]; if (!f) return;
+    const rd = new FileReader();
+    rd.onload = () => { try {
+        let d = JSON.parse(rd.result); if (d && typeof d.state==="string") d = JSON.parse(d.state);
+        if (!d || !d.lists || !d.rows) throw 0;
+        ask("匯入後會取代這台裝置上目前的資料，確定嗎？", () => { state = normalize(d); flush(); render(); }, "匯入");
+      } catch(e){ ask("這不是婚禮規劃的備份檔。", ()=>{}, "好"); }
+      el.value = ""; };
+    rd.readAsText(f); return;
+  }
+  if (act==="pickOpt"){ const c = findCart(el), o = findOpt(el, c); if (c && o){ c.chosen = o.id; scheduleSave(); render(); } return; }
+  if (el.dataset.m==="date"){ scheduleSave(); render(); return; }
+  if (act==="tick"){ const f = findItem(el); if (f&&f.i){ f.i.d = el.checked; f.li.classList.toggle("done", el.checked);
+      const sec = el.closest(".group"); const L = f.L.filter(x=>x.g===f.i.g); sec.querySelector(".count").textContent = `已完成 ${L.filter(x=>x.d).length}／${L.length}`; scheduleSave(); } return; }
+  if (act==="seat"){ const g = guestById(el.closest("[data-id]").dataset.id); if (g){ g.table = el.value; g.seat = ""; scheduleSave(); render(); } return; }
+  if (act==="tcount"){ state.seating.count = Math.max(1, Math.min(120, parseInt(el.value)||1)); scheduleSave(); render(); return; }
+  if (act==="tsize"){ state.seating.size = Math.max(1, Math.min(20, parseInt(el.value)||10)); scheduleSave(); render(); return; }
+  if (el.dataset.f && el.type==="checkbox"){ const f = findRow(el); if (f&&f.r){ f.r[el.dataset.f] = el.checked; updateSums(); if (f.key==="invites") refreshInv(); scheduleSave(); } return; }
+  if (el.dataset.f && el.tagName==="SELECT"){ const f = findRow(el); if (f&&f.r){ f.r[el.dataset.f] = el.value; scheduleSave();
+    if (f.key==="invites"){ if (el.dataset.f==="side") render(); else refreshInv(); } } }
+});
+
+main.addEventListener("click", e => {
+  const el = e.target.closest("[data-act]"); if (!el) return;
+  const act = el.dataset.act;
+  if (act==="fbIn"){ fbSignIn(); return; }
+  if (act==="fbOut"){ if (fb) fb.auth.signOut(fb.authObj); return; }
+  if (act==="exportData"){
+    const b = new Blob([JSON.stringify(state)], {type:"application/json"}), a = document.createElement("a");
+    a.href = URL.createObjectURL(b); a.download = `wedding-backup-${new Date().toISOString().slice(0,10)}.json`;
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href), 1000); return;
+  }
+  if (act==="fz"){
+    const z = el.dataset.z;
+    if (z==="fit"){ floorZoom = null; applyZoom(); const w = document.getElementById("floorwrap"); if (w){ w.scrollLeft = 0; w.scrollTop = 0; } }
+    else setZoom(z==="+" ? Math.min(1.6, curZoom*1.2) : Math.max(0.15, curZoom/1.2));
+    return;
+  }
+  if (act==="resetLayout"){ ask("把所有桌子、舞台與入口恢復成預設排列嗎？（賓客座位不會改變）", () => { state.seating.pos = {}; scheduleSave(); render(); }, "重新排列"); return; }
+  if (act==="importInv"){
+    const have = new Set(state.rows.invites.map(r=>(r.name||"").trim()).filter(Boolean)); let added = 0;
+    state.rows.guests.forEach(g => { const nm = (g.name||"").trim(); if (!nm || have.has(nm)) return; have.add(nm);
+      state.rows.invites.push({id:uid(), name:nm, side:g.side||SIDE[0], rel:g.group||"", inv:"親送", invDone:false, cake:"1", cakeDone:false, addr:"", note:""}); added++; });
+    invMsg = added ? `已匯入 ${added} 位賓客` : "沒有新的賓客可以匯入";
+    if (added) scheduleSave(); render(); return;
+  }
+  if (act==="delGuest"){
+    const id = el.closest("[data-id]").dataset.id, g = guestById(id);
+    if (g) ask(`確定要刪除「${g.name||"未命名"}」嗎？他的座位和禮金紀錄也會一起刪除。`, () => {
+      state.rows.guests = state.rows.guests.filter(x=>x.id!==id); scheduleSave(); render();
+    });
+    return;
+  }
+  if (act==="qaGuest"){ quickAddGuest(el.closest("[data-side]")); return; }
+  if (["addInspo","delInspo","addFlorist","delFlorist","unpickFlorist"].includes(act)){
+    if (act==="addInspo"){ const n = {id:uid(), url:"", note:""}; state.inspo.push(n); scheduleSave(); render(); const i = main.querySelector(`[data-inspo="${n.id}"] input`); if (i) i.focus(); }
+    else if (act==="delInspo"){ const row = el.closest("[data-inspo]"); state.inspo = state.inspo.filter(i=>i.id!==row.dataset.inspo); scheduleSave(); render(); }
+    else if (act==="addFlorist"){ const n = {id:uid(), brand:"", quote:"", incl:"", contact:"", url:"", note:""}; state.florists.push(n); scheduleSave(); render(); const i = main.querySelector(`[data-fl="${n.id}"] [data-flf="brand"]`); if (i) i.focus(); }
+    else if (act==="delFlorist"){ const row = el.closest("[data-fl]"), id = row.dataset.fl; state.florists = state.florists.filter(f=>f.id!==id); if (state.floristChosen===id) state.floristChosen = null; scheduleSave(); render(); }
+    else if (act==="unpickFlorist"){ state.floristChosen = null; scheduleSave(); render(); }
+    return;
+  }
+  if (["addVenue","delVenue","pickVenue","vrate"].includes(act)){
+    const v = findVenue(el);
+    if (act==="addVenue"){
+      const n = {id:uid(), name:"", type:V_TYPES[0], svc:"10", status:V_STATUS[0], rating:0, feat:{}};
+      state.venues.push(n); scheduleSave(); render();
+      const i = main.querySelector(`[data-venue="${n.id}"] .ctype`); if (i) i.focus();
+    } else if (act==="delVenue" && v){
+      ask(`確定要刪除「${v.name||"此場地"}」嗎？`, () => {
+        if (state.venueChosen===v.id){ state.venueChosen = null; if (state.meta.venue===v.name) state.meta.venue = ""; }
+        state.venues.splice(state.venues.indexOf(v),1); scheduleSave(); render();
+      });
+    } else if (act==="pickVenue" && v){
+      if (state.venueChosen===v.id){ state.venueChosen = null; if (state.meta.venue===v.name) state.meta.venue = ""; }
+      else { state.venueChosen = v.id; state.meta.venue = v.name; }
+      scheduleSave(); render();
+    } else if (act==="vrate" && v){
+      const r = +el.dataset.r; v.rating = v.rating===r ? 0 : r; scheduleSave(); render();
+    }
+    return;
+  }
+  if (act==="pickDay"){ const i = +el.dataset.i; selDay = selDay===i ? null : i; render();
+    const b = main.querySelector(`.day[data-i="${i}"]`); if (b) b.focus({preventScroll:true}); return; }
+  if (act==="goDay"){ const i = isoIdx(el.dataset.d); if (i>=0){ selDay = i; render(); const b = main.querySelector(`.day[data-i="${i}"]`); if (b){ b.scrollIntoView({block:"center"}); b.focus({preventScroll:true}); } } return; }
+  if (act==="toggleShort"){ const d = el.dataset.d, a = state.dateShort, k = a.indexOf(d); if (k>=0) a.splice(k,1); else a.push(d); scheduleSave(); render(); return; }
+  if (act==="setWed"){ state.meta.date = el.dataset.d; scheduleSave(); render(); return; }
+  if (["quickCart","addCart","delCart","addOpt","delOpt","unpick"].includes(act)){
+    const c = findCart(el);
+    if (act==="quickCart" || act==="addCart"){
+      const n = {id:uid(), type: act==="quickCart" ? el.dataset.v : "", chosen:null, opts:[]};
+      state.carts.push(n); scheduleSave(); render();
+      if (act==="addCart"){ const i = main.querySelector(`[data-cart="${n.id}"] .ctype`); if (i) i.focus(); }
+    } else if (act==="delCart" && c){
+      const doDel = () => { state.carts.splice(state.carts.indexOf(c),1); scheduleSave(); render(); };
+      if (!c.opts.length) doDel(); else ask(`確定要刪除「${c.type||"此餐車"}」和底下所有品牌選項嗎？`, doDel);
+    } else if (act==="addOpt" && c){
+      const o = {id:uid(), brand:"", quote:"", serv:"", contact:"", note:""};
+      c.opts.push(o); scheduleSave(); render();
+      const i = main.querySelector(`[data-opt="${o.id}"] [data-of="brand"]`); if (i) i.focus();
+    } else if (act==="delOpt" && c){
+      const o = findOpt(el, c); if (o){ c.opts.splice(c.opts.indexOf(o),1); if (c.chosen===o.id) c.chosen = null; scheduleSave(); render(); }
+    } else if (act==="unpick" && c){ c.chosen = null; scheduleSave(); render(); }
+    return;
+  }
+  if (act==="del"){ const f = findItem(el); if (f){ f.L.splice(f.L.indexOf(f.i),1); scheduleSave(); render(); } }
+  else if (act==="addItem"){ const key = el.closest("[data-list]").dataset.list, g = el.dataset.g, L = state.lists[key];
+    let idx = -1; L.forEach((x,i)=>{ if (x.g===g) idx=i; });
+    const it = {id:uid(), g, t:"", n:"", d:false}; L.splice(idx+1, 0, it); scheduleSave(); render();
+    const inp = main.querySelector(`[data-id="${it.id}"] .txt`); if (inp) inp.focus(); }
+  else if (act==="delRow"){ const f = findRow(el); if (f){ f.R.splice(f.R.indexOf(f.r),1); scheduleSave(); render(); } }
+  else if (act==="addRow"){ const key = el.dataset.table, r = {id:uid()};
+    COLS[key].forEach(c => r[c.k] = c.t==="sel" ? c.o[0] : c.t==="chk" ? false : (c.def ?? ""));
+    if (el.dataset.tside) r.side = el.dataset.tside;
+    state.rows[key].push(r); scheduleSave(); render();
+    const inp = main.querySelector(`tr[data-id="${r.id}"] input`); if (inp) inp.focus(); }
+  else if (act==="autofill"){ autofill(); scheduleSave(); render(); }
+  else if (act==="clearSeats"){ ask("確定要清除所有賓客的座位嗎？", () => { state.rows.guests.forEach(g=>{ g.table=""; g.seat=""; }); scheduleSave(); render(); }, "清除"); }
+});
+
+function shortName(n){ n = (n||"").trim(); if (!n) return "?"; if (/^[\u4e00-\u9fff]{3,4}$/.test(n)) return n.slice(-2); return n.slice(0,3); }
+function tableLayout(t, guests, size){
+  const at = guests.filter(x=>String(x.table)===String(t));
+  const hasSeat = x => x.seat!==undefined && x.seat!==null && x.seat!=="" && num(x.seat)<size;
+  const seats = new Array(size).fill(null), first = {}, over = [];
+  for (const g of at.filter(hasSeat).concat(at.filter(x=>!hasSeat(x)))){
+    const k = Math.max(1, num(g.n)||1);
+    if (seats.filter(s=>!s).length < k){ over.push(g); continue; }
+    const start = hasSeat(g) ? num(g.seat) : 0; let placed = 0;
+    for (let j=0; j<size && placed<k; j++){ const idx = (start+j)%size; if (!seats[idx]){ seats[idx] = {g, first: placed===0}; if (placed===0) first[g.id] = idx; placed++; } }
+  }
+  return {at, seats, first, over};
+}
+/* Drag guests onto seats (works with mouse and touch) */
+let drag = null, dragHover = null, scrollV = 0, scrollH = 0, scrollWV = 0, scrollRAF = 0, tdrag = null;
+function dropTarget(x, y){ const el = document.elementFromPoint(x, y); if (!el) return null; return el.closest(".seat[data-seatidx]") || el.closest("[data-tdrop]") || el.closest("[data-unseat]"); }
+function setHover(t){ if (dragHover===t) return; if (dragHover) dragHover.classList.remove("hover"); dragHover = t; if (t) t.classList.add("hover"); }
+function autoScroll(){
+  if ((!drag && !tdrag) || (!scrollV && !scrollH && !scrollWV)){ scrollRAF = 0; return; }
+  if (scrollV) window.scrollBy(0, scrollV);
+  if (scrollH || scrollWV){ const w = document.getElementById("floorwrap"); if (w){ w.scrollLeft += scrollH; w.scrollTop += scrollWV; } }
+  scrollRAF = requestAnimationFrame(autoScroll);
+}
+function edgeScroll(e){
+  const edge = 70, y = e.clientY, H = window.innerHeight;
+  scrollV = y<edge ? -Math.ceil((edge-y)/4) : y>H-edge ? Math.ceil((y-(H-edge))/4) : 0;
+  scrollH = 0; scrollWV = 0;
+  const w = document.getElementById("floorwrap");
+  if (w){
+    const r = w.getBoundingClientRect(), inX = e.clientX>r.left && e.clientX<r.right, inY = y>r.top && y<r.bottom;
+    if (inY && w.scrollWidth > w.clientWidth){ if (e.clientX < r.left+50) scrollH = -10; else if (e.clientX > r.right-50) scrollH = 10; }
+    if (inX && inY && w.scrollHeight > w.clientHeight){ if (y < r.top+50) scrollWV = -10; else if (y > r.bottom-50) scrollWV = 10; }
+  }
+  if ((scrollV || scrollH || scrollWV) && !scrollRAF) scrollRAF = requestAnimationFrame(autoScroll);
+}
+function applyDrop(g, first, target){
+  const oldT = g.table||"", oldS = first!=null ? String(first) : (g.seat||"");
+  if (target.hasAttribute("data-unseat")){ if (!g.table) return false; g.table = ""; g.seat = ""; return true; }
+  const t = target.dataset.tdrop; if (!t) return false;
+  if (target.classList.contains("seat")){
+    const i = target.dataset.seatidx, occ = target.dataset.drag;
+    if (occ && occ!==g.id){ const o = guestById(occ); if (o){ o.table = oldT; o.seat = oldT ? oldS : ""; } }
+    g.table = t; g.seat = i; return true;
+  }
+  g.table = t; g.seat = ""; return true;
+}
+main.addEventListener("pointerdown", e => {
+  const src = e.target.closest("[data-drag]");
+  if (!src || (e.pointerType==="mouse" && e.button!==0)) return;
+  const g = guestById(src.dataset.drag); if (!g) return;
+  e.preventDefault();
+  drag = {g, first: src.dataset.first!=null ? src.dataset.first : null, sx:e.clientX, sy:e.clientY, started:false, ghost:null};
+});
+window.addEventListener("pointermove", e => {
+  if (!drag) return;
+  if (!drag.started){
+    if (Math.hypot(e.clientX-drag.sx, e.clientY-drag.sy) < 5) return;
+    drag.started = true;
+    const gh = document.createElement("div"); gh.className = "dghost";
+    gh.textContent = (drag.g.name||"未命名") + (num(drag.g.n)>1 ? ` ×${num(drag.g.n)}` : "");
+    document.body.appendChild(gh); drag.ghost = gh; document.body.classList.add("dragging");
+  }
+  e.preventDefault();
+  drag.ghost.style.left = e.clientX + "px"; drag.ghost.style.top = e.clientY + "px";
+  setHover(dropTarget(e.clientX, e.clientY));
+  edgeScroll(e);
+}, {passive:false});
+function endDrag(e, cancel){
+  if (!drag) return;
+  const d = drag; drag = null; scrollV = 0; scrollH = 0;
+  if (d.ghost) d.ghost.remove(); document.body.classList.remove("dragging");
+  const last = dragHover; setHover(null);
+  if (!d.started || cancel) return;
+  const target = dropTarget(e.clientX, e.clientY) || last;
+  if (target && applyDrop(d.g, d.first, target)){ scheduleSave(); render(); }
+}
+window.addEventListener("pointerup", e => endDrag(e, false));
+window.addEventListener("pointercancel", e => endDrag(e, true));
+
+/* Floor plan geometry, zoom and table moving */
+let floorZoom = null, curZoom = 1;
+function floorGeom(S){
+  const size = S.size||10, s = size<=10 ? 34 : size<=12 ? 30 : size<=16 ? 26 : 22;
+  const R = Math.max(48 + s/2 + 8, size*(s+4)/(2*Math.PI)), D = Math.round(2*R + s);
+  const BW = 1100, gap = D + 30, perRow = Math.max(2, Math.floor((BW-60)/gap));
+  const rows = Math.ceil(Math.max(0, S.count-1)/perRow);
+  let H = Math.max(820, 110 + D + 60 + rows*(gap+20) + 90);
+  Object.keys(S.pos||{}).forEach(k => { const p = S.pos[k]; if (p && isFinite(p.y) && (k.startsWith("t") ? p.y + D/2 + 60 : p.y + 40) > H) H = Math.round(k.startsWith("t") ? p.y + D/2 + 60 : p.y + 40); });
+  let W = BW;
+  Object.keys(S.pos||{}).forEach(k => { const p = S.pos[k]; if (p && isFinite(p.x)){ const need = p.x + (k.startsWith("t") ? D/2 + 60 : 200); if (need > W) W = Math.round(need); } });
+  return {W, BW, H, s, R, D, gap, perRow};
+}
+function posOf(key, S, F){
+  const p = S.pos && S.pos[key];
+  if (p && isFinite(p.x) && isFinite(p.y)) return {x: Math.min(Math.max(p.x, 0), F.W), y: Math.max(p.y, 0)};
+  if (key==="stage") return {x: F.BW/2, y: 50};
+  if (key==="entry") return {x: F.BW/2, y: F.H - 34};
+  const t = +key.slice(1);
+  if (t===1) return {x: F.BW/2, y: Math.round(110 + F.D/2)};
+  const i = t-2, row = Math.floor(i/F.perRow), col = i % F.perRow, inRow = Math.min(F.perRow, (S.count-1) - row*F.perRow);
+  return {x: Math.round(F.BW/2 - (inRow-1)*F.gap/2 + col*F.gap), y: Math.round(110 + F.D + 60 + F.D/2 + row*(F.gap+20))};
+}
+function applyZoom(){
+  const wrap = document.getElementById("floorwrap"), fl = document.getElementById("floor"), sz = document.getElementById("floorsizer");
+  if (!wrap || !fl || !sz) return;
+  const baseW = +fl.dataset.w || fl.offsetWidth, baseH = +fl.dataset.h || fl.offsetHeight, fitW = +fl.dataset.bw || baseW;
+  const avail = wrap.clientWidth - 2, availH = wrap.clientHeight - 2;
+  const fit = Math.min(1.2, Math.max(0.5, avail / fitW));
+  curZoom = floorZoom ?? fit;
+  const W = Math.max(baseW, Math.floor(avail / curZoom)), H = Math.max(baseH, Math.floor(availH / curZoom));
+  fl.style.width = W + "px"; fl.style.height = H + "px";
+  fl.style.transform = `scale(${curZoom})`;
+  sz.style.width = (W*curZoom) + "px"; sz.style.height = (H*curZoom) + "px";
+  const v = document.getElementById("fzv"); if (v) v.textContent = Math.round(curZoom*100) + "%";
+}
+window.addEventListener("resize", () => { if (floorZoom===null) applyZoom(); });
+function setZoom(z, ax, ay){
+  const wrap = document.getElementById("floorwrap"); if (!wrap) return;
+  const r = wrap.getBoundingClientRect();
+  const px = ax==null ? wrap.clientWidth/2 : ax - r.left, py = ay==null ? wrap.clientHeight/2 : ay - r.top;
+  const fx = (wrap.scrollLeft + px)/curZoom, fy = (wrap.scrollTop + py)/curZoom;
+  floorZoom = z; applyZoom();
+  wrap.scrollLeft = fx*curZoom - px; wrap.scrollTop = fy*curZoom - py;
+}
+main.addEventListener("wheel", e => {
+  if (!(e.ctrlKey || e.metaKey) || !e.target.closest("#floorwrap")) return;
+  e.preventDefault();
+  setZoom(Math.min(1.6, Math.max(0.15, curZoom * (e.deltaY < 0 ? 1.1 : 1/1.1))), e.clientX, e.clientY);
+}, {passive:false});
+main.addEventListener("pointerdown", e => {
+  const hnd = e.target.closest("[data-tmove]");
+  if (!hnd || (e.pointerType==="mouse" && e.button!==0)) return;
+  const el = hnd.closest("[data-tkey]"); if (!el) return;
+  e.preventDefault();
+  tdrag = {key: el.dataset.tkey, el, sx: e.clientX, sy: e.clientY, ox: parseFloat(el.style.left), oy: parseFloat(el.style.top), x: null, y: null, moved: false, half: el.dataset.tkey.startsWith("t") ? el.offsetWidth/2 : el.offsetWidth/2};
+  el.classList.add("moving");
+});
+window.addEventListener("pointermove", e => {
+  if (!tdrag) return;
+  e.preventDefault();
+  const dx = (e.clientX - tdrag.sx)/curZoom, dy = (e.clientY - tdrag.sy)/curZoom;
+  if (!tdrag.moved && Math.hypot(dx, dy) < 3) return;
+  tdrag.moved = true;
+  const fl = document.getElementById("floor"); if (!fl) return;
+  const W = fl.offsetWidth, H = fl.offsetHeight, half = Math.min(tdrag.half, W/2);
+  const x = Math.min(W + 300, Math.max(half, tdrag.ox + dx)), y = Math.min(H + 300, Math.max(30, tdrag.oy + dy));
+  tdrag.el.style.left = x + "px"; tdrag.el.style.top = y + "px"; tdrag.x = x; tdrag.y = y;
+  edgeScroll(e);
+}, {passive:false});
+function endTableDrag(cancel){
+  if (!tdrag) return;
+  const d = tdrag; tdrag = null; scrollV = 0; scrollH = 0;
+  d.el.classList.remove("moving");
+  if (cancel || !d.moved || d.x===null) { if (cancel){ d.el.style.left = d.ox + "px"; d.el.style.top = d.oy + "px"; } return; }
+  if (!state.seating.pos) state.seating.pos = {};
+  state.seating.pos[d.key] = {x: Math.round(d.x), y: Math.round(d.y)};
+  scheduleSave(); render();
+}
+window.addEventListener("pointerup", () => endTableDrag(false));
+window.addEventListener("pointercancel", () => endTableDrag(true));
+
+function quickAddGuest(box){
+  if (!box) return;
+  const side = box.dataset.side, nameEl = box.querySelector('[data-qa="name"]'), nEl = box.querySelector('[data-qa="n"]');
+  const name = nameEl.value.trim();
+  if (!name){ nameEl.focus(); return; }
+  state.rows.guests.push({id:uid(), name, side, group:"", n:String(Math.max(1, parseInt(nEl.value)||1)), rsvp:RSVP[0], diet:DIET[0], gift:"", note:"", table:""});
+  scheduleSave(); render();
+  const again = main.querySelector(`[data-side="${side}"] [data-qa="name"]`); if (again) again.focus();
+}
+main.addEventListener("keydown", e => {
+  if (e.key!=="Enter" || e.isComposing || e.keyCode===229) return;
+  if (e.target.dataset && e.target.dataset.qa){ e.preventDefault(); quickAddGuest(e.target.closest("[data-side]")); }
+});
+
+function autofill(){
+  const S = state.seating, size = S.size||10;
+  const guests = state.rows.guests.filter(x=>!declined(x));
+  const used = {}; for (let i=1;i<=S.count;i++) used[i]=0;
+  guests.forEach(g => { if (g.table && used[g.table]!==undefined) used[g.table] += num(g.n)||1; });
+  const un = guests.filter(g=>!g.table || used[g.table]===undefined)
+    .sort((a,b)=> (a.side||"").localeCompare(b.side||"") || (a.group||"").localeCompare(b.group||""));
+  for (const g of un){
+    const need = num(g.n)||1;
+    let best = null;
+    for (let i=2;i<=S.count;i++){
+      if (used[i]+need>size) continue;
+      const mates = guests.some(o=>o!==g && String(o.table)===String(i) && o.side===g.side && o.group===g.group);
+      if (mates){ best=i; break; }
+      if (best===null && used[i]===0) best=i;
+    }
+    if (best===null) for (let i=2;i<=S.count;i++) if (used[i]+need<=size){ best=i; break; }
+    if (best!==null){ g.table = String(best); g.seat = ""; used[best]+=need; }
+  }
+}
+
+window.addEventListener("hashchange", () => { render(); window.scrollTo(0,0); });
+render();
+setStatus(ref ? "所有變更已儲存" : "已儲存在此瀏覽器");
+})();
+</script>
+</body>
+</html>
