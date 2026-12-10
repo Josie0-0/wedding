@@ -219,6 +219,22 @@ h2.section{font-size:21px;margin:0 0 12px}
 .fmark.moving{border-color:var(--red);color:var(--red)}
 .dghost{position:fixed;z-index:100;pointer-events:none;padding:5px 12px;border-radius:999px;background:#A3162E;color:#fff;font-weight:700;font-size:14px;transform:translate(-50%,-140%);box-shadow:0 6px 18px rgba(0,0,0,.28);white-space:nowrap}
 body.dragging,body.dragging *{cursor:grabbing !important;user-select:none !important;-webkit-user-select:none !important}
+body.gated .app{display:none}
+.gate{position:fixed;inset:0;z-index:150;display:grid;place-items:center;padding:24px;background:var(--side);color:var(--side-ink);
+  background-image:radial-gradient(circle at 50% 20%, rgba(231,197,118,.22), transparent 60%)}
+.gate[hidden]{display:none}
+.gcard{width:100%;max-width:380px;text-align:center}
+.gcard .seal{margin:0 auto 18px;width:120px;height:120px;font-size:82px}
+.gcard h1{font-family:"Noto Serif TC","Songti TC",serif;font-weight:900;font-size:30px;margin:0 0 6px;letter-spacing:.06em}
+.gcard .gsub{color:var(--side-muted);margin:0 0 28px;font-size:15px}
+.gbtn{display:inline-flex;align-items:center;gap:10px;border:0;border-radius:999px;background:#fff;color:#3c2a2e;font-weight:700;font-size:16px;padding:12px 24px;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.gbtn:hover{background:#FFF6E3}
+.gbtn svg{width:20px;height:20px}
+.gmsg{margin:18px auto 0;max-width:340px;font-size:14px;line-height:1.6;color:var(--gold)}
+.gnote{margin-top:26px;font-size:12.5px;color:var(--side-muted)}
+.glink{border:0;background:none;color:var(--side-muted);text-decoration:underline;cursor:pointer;font-size:13px;margin-top:12px}
+.whoami{padding:6px 24px 0;font-size:12px;color:var(--side-muted);word-break:break-all}
+.whoami button{border:0;background:none;color:var(--side-ink);text-decoration:underline;cursor:pointer;font-size:12px;padding:0;margin-left:4px}
 .syncbar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;padding:10px 14px;margin:-14px 0 22px;border-radius:10px;background:var(--blush);font-size:14px}
 .syncbar.in{background:transparent;border:1px solid var(--line);color:var(--muted);padding:6px 12px}
 .syncbar.err{background:var(--warn-bg,#F7DFBC);color:var(--warn-ink,#7A4A0E)}
@@ -337,6 +353,7 @@ tr.picked td{background:var(--blush)}
 </style>
 </head>
 <body>
+<div id="gate" class="gate" hidden></div>
 <div class="app">
   <nav class="side" aria-label="規劃項目">
     <div class="seal" aria-hidden="true">囍</div>
@@ -344,6 +361,7 @@ tr.picked td{background:var(--blush)}
     <div class="when" id="sideWhen">請在總覽設定婚期</div>
     <div class="tabs" id="tabs"></div>
     <div class="status" id="status" role="status">載入中…</div>
+    <div class="whoami" id="whoami" hidden></div>
   </nav>
   <main id="main"></main>
 </div>
@@ -778,15 +796,39 @@ const FIREBASE_CONFIG = {
 };
 const FB_V = "10.12.2", FB_DOC = ["planners", "main"];
 let fb = null, fbUser = null, fbUnsub = null, sync = {mode: FIREBASE_CONFIG ? "loading" : "off", msg: ""};
-function setSync(mode, msg){ sync = {mode, msg: msg||""}; const b = document.getElementById("syncbar"); if (b) b.outerHTML = syncBarHTML(); }
-function syncBarHTML(){
-  if (sync.mode==="off") return `<div id="syncbar" hidden></div>`;
-  let inner;
-  if (sync.mode==="loading") inner = `<span>正在連線同步服務…</span>`;
-  else if (sync.mode==="out") inner = `<span>${sync.msg ? esc(sync.msg) : "登入後，你和另一半的修改會即時同步。"}</span><button class="btn" data-act="fbIn">用 Google 登入同步</button>`;
-  else if (sync.mode==="in") inner = `<span>已同步　${esc(fbUser && (fbUser.email||fbUser.displayName) || "")}</span><button class="linkbtn" data-act="fbOut">登出</button>`;
-  else inner = `<span>${esc(sync.msg||"無法連線同步服務，變更先保留在此瀏覽器")}</span>${fbUser?"":`<button class="btn ghost" data-act="fbIn">重試登入</button>`}`;
-  return `<div id="syncbar" class="syncbar ${sync.mode}">${inner}</div>`;
+if (FIREBASE_CONFIG) setSync("loading");
+const G_ICON = '<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
+function setSync(mode, msg){
+  sync = {mode, msg: msg||""};
+  const gate = document.getElementById("gate"), who = document.getElementById("whoami");
+  if (mode==="off"){ gate.hidden = true; document.body.classList.remove("gated"); return; }
+  if (mode==="in"){
+    gate.hidden = true; document.body.classList.remove("gated");
+    if (who){ who.hidden = false; who.innerHTML = `${esc(fbUser && fbUser.email || "")}<button data-gact="out">登出</button>`; }
+    return;
+  }
+  if (who) who.hidden = true;
+  document.body.classList.add("gated"); gate.hidden = false;
+  let body;
+  if (mode==="loading") body = `<p class="gsub">載入中…</p>`;
+  else if (mode==="checking") body = `<p class="gsub">正在確認帳號…</p>`;
+  else if (mode==="denied") body = `<p class="gsub">請用你們的 Google 帳號登入</p><button class="gbtn" data-gact="in">${G_ICON}換一個帳號登入</button><p class="gmsg">${esc(msg)}</p>`;
+  else if (mode==="neterr") body = `<p class="gsub">無法連線</p><p class="gmsg">${esc(msg||"請確認網路連線後重新整理頁面。")}</p><button class="glink" data-gact="reload">重新整理</button>`;
+  else body = `<p class="gsub">請用你們的 Google 帳號登入</p><button class="gbtn" data-gact="in">${G_ICON}使用 Google 登入</button>${msg?`<p class="gmsg">${esc(msg)}</p>`:""}`;
+  gate.innerHTML = `<div class="gcard"><div class="seal" aria-hidden="true">囍</div><h1>我們的婚禮</h1>${body}<p class="gnote">只有新郎與新娘的帳號可以登入</p></div>`;
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-gact]"); if (!b) return;
+  const a = b.dataset.gact;
+  if (a==="in") fbSignIn();
+  else if (a==="out") fbSignOut();
+  else if (a==="reload") location.reload();
+});
+async function fbSignOut(){
+  stopSync();
+  try { localStorage.removeItem(LS); } catch(e){}
+  state = defaults(); written.clear();
+  if (fb) await fb.auth.signOut(fb.authObj);
 }
 function stopSync(){ if (fbUnsub){ fbUnsub(); fbUnsub = null; } ref = null; }
 function startSync(){
@@ -797,7 +839,7 @@ function startSync(){
   setStatus("同步中…");
   fbUnsub = onSnapshot(d, {includeMetadataChanges: false}, snap => {
     if (snap.metadata.hasPendingWrites) return;
-    if (!snap.exists()){ if (first){ first = false; flush(); } return; }
+    if (!snap.exists()){ if (first){ first = false; setSync("in"); render(); flush(); } return; }
     first = false;
     const j = snap.data().state;
     setSync("in");
@@ -809,9 +851,11 @@ function startSync(){
   }, err => {
     stopSync();
     if (err && err.code==="permission-denied"){
-      setSync("err", `這個 Google 帳號（${fbUser && fbUser.email || ""}）沒有權限，請換成你們設定好的帳號。`);
-      fb.auth.signOut(fb.authObj);
-    } else setSync("err");
+      const em = fbUser && fbUser.email || "";
+      try { localStorage.removeItem(LS); } catch(e){}
+      state = defaults(); written.clear();
+      fb.auth.signOut(fb.authObj).then(() => setSync("denied", `${em} 沒有權限使用這個規劃表。`));
+    } else setSync("neterr", "暫時連不上資料庫，請稍後重新整理。");
     setStatus("已儲存在此瀏覽器");
   });
 }
@@ -824,15 +868,15 @@ function startSync(){
     fb = {app, auth, fs, db: fs.getFirestore(a), authObj: auth.getAuth(a)};
     auth.onAuthStateChanged(fb.authObj, u => {
       fbUser = u; stopSync();
-      if (u){ setSync("loading"); startSync(); }
-      else { if (sync.mode!=="err") setSync("out"); setStatus("已儲存在此瀏覽器"); }
+      if (u){ setSync("checking"); startSync(); }
+      else { if (sync.mode!=="denied") setSync("out"); setStatus(""); }
     });
-  } catch(e){ setSync("err"); setStatus("已儲存在此瀏覽器"); }
+  } catch(e){ setSync("neterr"); }
 })();
 async function fbSignIn(){
   if (!fb) return;
   try { await fb.auth.signInWithPopup(fb.authObj, new fb.auth.GoogleAuthProvider()); }
-  catch(e){ if (e && e.code!=="auth/popup-closed-by-user" && e.code!=="auth/cancelled-popup-request") setSync("out", "登入沒有完成，請再試一次（如果瀏覽器擋了彈出視窗，請允許此網站的彈出視窗）。"); }
+  catch(e){ if (e && e.code!=="auth/popup-closed-by-user" && e.code!=="auth/cancelled-popup-request") setSync(sync.mode==="denied"?"denied":"out", "登入沒有完成，請再試一次（如果瀏覽器擋了彈出視窗，請允許此網站的彈出視窗）。"); }
 }
 
 const money = n => "NT$ " + (Math.round(n)||0).toLocaleString("zh-TW");
@@ -947,7 +991,7 @@ function renderOverview(){
   <div class="prog">${prog}</div>
   <section class="tips" style="margin-bottom:24px">
     <h2>資料備份</h2>
-    <p style="margin:0 0 10px">登入同步後資料會存在雲端；沒登入時只存在這台裝置的瀏覽器裡。偶爾下載一份備份比較安心。</p>
+    <p style="margin:0 0 10px">資料存在雲端，你和另一半的修改會即時同步。偶爾下載一份備份比較安心。${fbUser?`<br>目前登入：${esc(fbUser.email||"")}　<button class="linkbtn" data-act="fbOut">登出</button>`:""}</p>
     <div class="dact"><button class="btn" data-act="exportData">下載備份</button>
     <label class="btn ghost" style="cursor:pointer">匯入備份<input type="file" accept=".json,application/json" data-act="importData" hidden></label></div>
   </section>
@@ -1311,7 +1355,7 @@ function render(){
   else if (cur==="seating") h = renderSeating();
   else if (t.list) h = headHTML(t) + `<p class="intro">${t.intro}</p>` + renderList(t.list);
   else h = headHTML(t) + `<p class="intro">${t.intro}</p>` + renderTable(t.table);
-  document.getElementById("main").innerHTML = syncBarHTML() + h;
+  document.getElementById("main").innerHTML = h;
   updateSums();
   applyZoom();
 }
@@ -1388,7 +1432,7 @@ main.addEventListener("click", e => {
   const el = e.target.closest("[data-act]"); if (!el) return;
   const act = el.dataset.act;
   if (act==="fbIn"){ fbSignIn(); return; }
-  if (act==="fbOut"){ if (fb) fb.auth.signOut(fb.authObj); return; }
+  if (act==="fbOut"){ fbSignOut(); return; }
   if (act==="exportData"){
     const b = new Blob([JSON.stringify(state)], {type:"application/json"}), a = document.createElement("a");
     a.href = URL.createObjectURL(b); a.download = `wedding-backup-${new Date().toISOString().slice(0,10)}.json`;
