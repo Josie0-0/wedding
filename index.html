@@ -583,6 +583,15 @@ th{background:var(--t1);color:#7A6A5E}
 .gnote{color:var(--muted);font-size:12px;letter-spacing:.06em;margin-top:28px;padding-top:18px;border-top:1px solid var(--line)}
 .glink{color:var(--muted)}
 .sidefoot .whoami{display:none}
+.qfold{margin-top:8px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.qfold>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;padding:14px 18px;color:var(--muted);font-size:14px}
+.qfold>summary::-webkit-details-marker{display:none}
+.qfold>summary::before{content:"›";font-size:18px;line-height:1;transition:transform .15s}
+.qfold[open]>summary::before{transform:rotate(90deg)}
+.qfold>summary b{color:var(--ink);font-weight:600}
+.qfold>summary:hover b{color:var(--red)}
+.qfold>summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:14px}
+.qfold>.qbody{padding:4px 18px 10px}
 </style>
 </head>
 <body>
@@ -1062,14 +1071,16 @@ async function flush(){
 /* ===== Live sync with Firebase =====
    Paste your Firebase web config below (Firebase console → Project settings → Your apps → Config).
    Leave it as null to keep everything in this browser only. */
-const FIREBASE_CONFIG = {
-  apiKey: "AIzaSyByLeE7sjnwrFvOBRBb6aYVZOqzaeZqMqI",
-  authDomain: "wedding-afc7d.firebaseapp.com",
-  projectId: "wedding-afc7d",
-  storageBucket: "wedding-afc7d.firebasestorage.app",
-  messagingSenderId: "380606917657",
-  appId: "1:380606917657:web:10a2b77aafcb4789c5ce88"
-};
+// Login temporarily disabled: restore this config (and remove the null line below) to turn it back on.
+// const FIREBASE_CONFIG = {
+//   apiKey: "AIzaSyByLeE7sjnwrFvOBRBb6aYVZOqzaeZqMqI",
+//   authDomain: "wedding-afc7d.firebaseapp.com",
+//   projectId: "wedding-afc7d",
+//   storageBucket: "wedding-afc7d.firebasestorage.app",
+//   messagingSenderId: "380606917657",
+//   appId: "1:380606917657:web:10a2b77aafcb4789c5ce88"
+// };
+const FIREBASE_CONFIG = null;
 const FB_V = "10.12.2", FB_DOC = ["planners", "main"];
 let fb = null, fbUser = null, fbUnsub = null, sync = {mode: FIREBASE_CONFIG ? "loading" : "off", msg: ""};
 if (FIREBASE_CONFIG) setSync("loading");
@@ -1443,10 +1454,19 @@ function renderVenue(){
     </section>`;
   }
   h += `<button class="add" data-act="addVenue">＋ 新增場地</button>
-  <div style="height:34px"></div>
-  <h2 class="section">看場地要問的問題</h2>${renderList("venue")}`;
+  <div style="height:34px"></div>`;
+  h += foldList("venue", "看場地要問的問題");
   return h;
 }
+// Checklists that sit under an options/comparison section: folded by default, open on click.
+var foldOpen = {};
+function foldList(key, title){
+  const qs = state.lists[key] || [], qd = qs.filter(i=>i.d).length;
+  return `<details class="qfold" data-fold="${key}"${foldOpen[key]?" open":""}>
+    <summary><b>${esc(title)}</b><span>（已完成 ${qd}／${qs.length}，點此展開）</span></summary>
+    <div class="qbody">${renderList(key)}</div></details>`;
+}
+document.addEventListener("toggle", e => { const k = e.target.dataset && e.target.dataset.fold; if (k) foldOpen[k] = e.target.open; }, true);
 
 function setLink(a, raw){ if (!a) return; const u = safeUrl(raw); if (u){ a.href = u; a.hidden = false; } else { a.removeAttribute("href"); a.hidden = true; } }
 const linkHTML = (raw, label) => { const u = safeUrl(raw); return `<a class="vopen" ${u?`href="${esc(u)}"`:"hidden"} target="_blank" rel="noopener noreferrer">${label}</a>`; };
@@ -1489,7 +1509,7 @@ function renderFlowers(){
   <p class="intro" style="margin-bottom:14px">每個需要花或佈置的地方都列在這裡。賓客桌花的數量可參考座位安排的桌數（目前 ${state.seating.count} 桌）。不需要的項目可以刪除或標為「不需要」。</p>
   ${renderTable("flowers")}
   <div style="height:34px"></div>
-  <h2 class="section">確認事項</h2>${renderList("flowers")}`;
+  ${foldList("flowers", "確認事項")}`;
   return h;
 }
 
@@ -1568,7 +1588,7 @@ function renderCart(){
   h += `<button class="add" data-act="addCart">＋ 自訂餐車種類</button>
   <p class="ctotal" id="cartTotal">${esc(cartTotal())}</p>
   <div style="height:34px"></div>
-  <h2 class="section">細節確認清單</h2>${renderList("cart")}`;
+  ${foldList("cart", "細節確認清單")}`;
   return h;
 }
 
